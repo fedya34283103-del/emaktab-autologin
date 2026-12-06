@@ -6,598 +6,757 @@
   <title>eMaktab AutoLogin</title>
   <style>
     :root {
-      --bg: #f4f6fa;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --dark: #0f172a;
+      --bg: #eef2f8;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --navy: #081329;
+      --navy-2: #162647;
       --green-bg: #dcfce7;
-      --green-text: #15803d;
-      --red-text: #dc2626;
+      --green-ink: #15803d;
+      --red-bg: #fee2e2;
+      --red-ink: #dc2626;
+      --blue-bg: #e0ecff;
+      --blue-ink: #1d4ed8;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 10px rgba(8, 19, 41, 0.04);
+      --shadow-md: 0 8px 24px rgba(8, 19, 41, 0.08);
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
-    .container { max-width: 520px; margin: 0 auto; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #e9eff8 0%, #f4f7fb 45%, #eef2f8 100%);
+      color: var(--ink);
+      padding: 14px 12px 36px;
+      min-height: 100vh;
+    }
+
+    .app { max-width: 540px; margin: 0 auto; }
+
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      background: var(--surface);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius-lg);
+      padding: 15px;
       margin-bottom: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      box-shadow: var(--shadow-sm);
     }
-    .header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .shield {
-      width: 34px; height: 34px; border-radius: 9px;
-      background: #081329; color: #fff;
-      display: flex; align-items: center; justify-content: center; font-weight: bold;
+
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .logo-shield {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: linear-gradient(145deg, var(--navy), var(--navy-2));
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 19px; font-weight: 800; box-shadow: 0 6px 14px rgba(8, 19, 41, 0.22); flex-shrink: 0;
     }
-    .title { font-size: 16px; font-weight: 700; margin: 0; }
-    .subtitle { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+
+    .app-title { margin: 0; font-size: 17.5px; font-weight: 800; letter-spacing: -0.3px; }
+    .app-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); line-height: 1.35; }
+
     .btn {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 10px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-dark { background: var(--dark); color: #fff; border-color: var(--dark); }
-    .btn-danger { color: var(--red-text); border-color: #fecaca; background: #fff5f5; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(145deg, var(--navy), var(--navy-2));
+      color: #fff; border-color: var(--navy); box-shadow: 0 4px 12px rgba(8, 19, 41, 0.18);
+    }
+    .btn-soft-blue { background: var(--blue-bg); color: var(--blue-ink); border-color: #c7ddff; }
+    .btn-soft-red { background: var(--red-bg); color: var(--red-ink); border-color: #fecaca; }
+
     .row { display: flex; gap: 10px; }
     .col { flex: 1; }
-    .badge {
-      background: var(--green-bg); color: var(--green-text);
-      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+
+    .meta-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9;
     }
+    .meta-box { background: var(--surface-soft); border: 1px solid #eef2f7; border-radius: var(--radius-md); padding: 9px 11px; }
+    .meta-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .meta-val { font-size: 13.5px; font-weight: 800; margin-top: 3px; }
+
+    .badge { padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; display: inline-block; }
+    .badge-green { background: var(--green-bg); color: var(--green-ink); }
+    .badge-red { background: var(--red-bg); color: var(--red-ink); }
+    .badge-neutral { background: #f1f5f9; color: #334155; }
+
     .tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: #eef2f7; padding: 4px; border-radius: 12px; margin-bottom: 12px;
+      background: #e2e8f2; padding: 4px; border-radius: 15px; margin-bottom: 12px;
     }
     .tab {
-      border: none; background: transparent; padding: 10px; border-radius: 9px;
-      font-weight: 600; font-size: 13px; color: var(--muted); cursor: pointer;
+      border: none; background: transparent; padding: 11px 10px; border-radius: 11px;
+      font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
     }
-    .tab.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 3px 10px rgba(8, 19, 41, 0.08); }
+
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .chip {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      padding: 8px 12px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .chip.active { background: var(--dark); color: #fff; border-color: var(--dark); }
-    .info-box {
-      background: #eef4ff; color: #1d4ed8; font-size: 12px; font-weight: 600;
-      padding: 10px; border-radius: 9px; margin-top: 10px; text-align: center;
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .banner {
+      margin-top: 11px; background: var(--blue-bg); color: var(--blue-ink);
+      border: 1px solid #cfe0ff; border-radius: var(--radius-md); padding: 10px 12px;
+      font-size: 12px; font-weight: 700; text-align: center;
     }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
-    .stat-num { font-size: 20px; font-weight: 700; }
-    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .log-box {
-      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px; min-height: 90px; font-size: 13px; color: var(--muted);
-      white-space: pre-line;
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+    .stat-item { background: var(--surface-soft); border: 1px solid #edf2f7; border-radius: var(--radius-md); padding: 10px 4px; }
+    .stat-num { font-size: 20px; font-weight: 800; line-height: 1.15; }
+    .stat-name { font-size: 11.5px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+
+    .report-box {
+      background: var(--surface-soft); border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 12px; min-height: 130px; max-height: 260px; overflow-y: auto;
+      font-size: 12.5px; color: var(--ink); white-space: pre-line; line-height: 1.5;
     }
-    .input {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 13px; margin-bottom: 10px; background: #fff;
+
+    .field-lbl { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .input, .textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md); font-size: 13.5px; background: var(--surface);
+      color: var(--ink); margin-bottom: 11px; outline: none;
     }
+    .textarea { min-height: 125px; resize: vertical; font-family: monospace; font-size: 12.5px; }
+
     .acc-card {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; background: #fff;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow-sm);
     }
-    .acc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .cred-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .cred-box { background: #f3f4f6; padding: 8px; border-radius: 8px; font-size: 12px; }
-    .status-ok {
-      background: #ecfdf5; color: #047857; font-size: 12px; font-weight: 600;
-      padding: 7px 10px; border-radius: 8px; margin-bottom: 8px;
+    .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .cred-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
+    .cred-pill { background: var(--surface-soft); border: 1px solid #edf2f7; border-radius: 10px; padding: 8px 10px; }
+    .cred-k { font-size: 10px; font-weight: 800; color: var(--muted); }
+    .cred-v { font-size: 13px; font-weight: 700; margin-top: 2px; word-break: break-all; }
+    .acc-note { border-radius: 9px; padding: 7px 10px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+    .note-ok { background: #ecfdf5; color: #047857; }
+    .note-err { background: #fef2f2; color: #b91c1c; }
+    .note-wait { background: #f1f5f9; color: #475569; }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(8, 19, 41, 0.56);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 1000;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 480px; background: var(--surface); border-radius: var(--radius-xl);
+      padding: 18px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-md);
+    }
+    .guide-box {
+      background: var(--surface-soft); border: 1px dashed #cbd5e1; border-radius: var(--radius-md);
+      padding: 10px 12px; font-size: 11.5px; color: #475569; margin-bottom: 11px; line-height: 1.5;
     }
     .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="app">
     <div class="card">
-      <div class="header">
+      <div class="flex-between">
         <div class="brand">
-          <div class="shield">✓</div>
+          <div class="logo-shield">✓</div>
           <div>
-            <h1 class="title">eMaktab AutoLogin</h1>
-            <p class="subtitle">Avtomatlashtirilgan faollik tizimi</p>
+            <h1 class="app-title">eMaktab AutoLogin</h1>
+            <p class="app-sub">Avtomatlashtirilgan faollik tizimi</p>
           </div>
         </div>
-        <button class="btn" onclick="addLog('Chiqish tugmasi bosildi.')">Chiqish</button>
+        <button class="btn" onclick="addLog('Tizim tayyor.')">Chiqish</button>
       </div>
     </div>
 
     <div class="card">
-      <div class="header" style="margin-bottom: 10px;">
-        <strong>Mijoz: sinov</strong>
-        <span class="badge">FAOL</span>
+      <div class="flex-between">
+        <strong style="font-size: 15px;">Mijoz: sinov</strong>
+        <span class="badge badge-green">FAOL</span>
       </div>
-      <div class="row">
-        <div class="col">
-          <div class="subtitle">Haftalik limit</div>
-          <div style="font-weight: 700; margin-top: 2px;">Haftalik: 1 / 3 ta qoldi</div>
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">Haftalik limit</div>
+          <div class="meta-val">Haftalik: 1 / 3 ta qoldi</div>
         </div>
-        <div class="col">
-          <div class="subtitle">Akkauntlar bazasi</div>
-          <div style="font-weight: 700; margin-top: 2px;" id="accCountText">Akkauntlar: 8 / 1000 ta</div>
+        <div class="meta-box">
+          <div class="meta-label">Akkauntlar bazasi</div>
+          <div class="meta-val" id="counterDisplay">Akkauntlar: 0 / 1200 ta</div>
         </div>
       </div>
     </div>
 
     <div class="tabs">
-      <button class="tab active" id="tabLogin" onclick="switchTab('login')">Avtomatik Kirish</button>
-      <button class="tab" id="tabBase" onclick="switchTab('base')">Akkauntlar Bazasi</button>
+      <button class="tab active" id="tabLogin" onclick="setTab('login')">Avtomatik Kirish</button>
+      <button class="tab" id="tabBase" onclick="setTab('base')">Akkauntlar Bazasi</button>
     </div>
 
-    <!-- AVTOMATIK KIRISH -->
-    <div id="viewLogin">
+    <div id="sectionLogin">
       <div class="card">
-        <strong>Parallel oqimlar va tezlik</strong>
-        <div class="subtitle">Bir vaqtda ishlovchi parallel login oqimlari soni</div>
+        <strong style="font-size: 14.5px;">Kutish oralig'i va tezlik</strong>
+        <p class="app-sub">Har bir akkaunt orasidagi pauza tezligi</p>
         <div class="chips" id="speedChips">
-          <button class="chip" onclick="setSpeed(this, '1x')">1x</button>
-          <button class="chip active" onclick="setSpeed(this, '2x')">2x</button>
-          <button class="chip" onclick="setSpeed(this, '3x')">3x</button>
-          <button class="chip" onclick="setSpeed(this, '5x')">5x</button>
-          <button class="chip" onclick="setSpeed(this, '10x')">10x</button>
+          <button class="chip" onclick="pickSpeed(this, '1x')">1x</button>
+          <button class="chip active" onclick="pickSpeed(this, '2x')">2x</button>
+          <button class="chip" onclick="pickSpeed(this, '3x')">3x</button>
+          <button class="chip" onclick="pickSpeed(this, '5x')">5x</button>
+          <button class="chip" onclick="pickSpeed(this, '10x')">10x</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="header">
+        <div class="flex-between">
           <div>
-            <strong>Ishlatiladigan sinflar</strong>
-            <div class="subtitle">Faqat tanlangan sinflar login jarayonini bajaradi</div>
+            <strong style="font-size: 14.5px;">Ishlatiladigan sinflar</strong>
+            <p class="app-sub">Faqat tanlangan sinflar login jarayonini bajaradi</p>
           </div>
-          <button class="btn" onclick="addLog('Sinflar tanlash oynasi ochildi.')">Sinflarni tanlash</button>
+          <button class="btn" onclick="openClassModal()">Sinflarni tanlash</button>
         </div>
-        <div class="info-box">Barcha sinflar tanlangan (3 ta sinf, 8 ta akkaunt)</div>
+        <div class="banner" id="classBanner">Barcha sinflar tanlangan</div>
       </div>
 
       <div class="card">
         <div class="row">
-          <button class="btn btn-dark col" onclick="startProcess()">▶ Jarayonni Boshlash</button>
-          <button class="btn btn-danger col" onclick="stopProcess()">■ To'xtatish</button>
+          <button class="btn btn-primary col" onclick="startProcess()">▶ Jarayonni Boshlash</button>
+          <button class="btn btn-soft-red col" onclick="stopProcess()">■ To'xtatish</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="stats">
-          <div>
-            <div class="stat-num" id="stTotal">0</div>
-            <div class="stat-lbl">Jami</div>
-          </div>
-          <div>
-            <div class="stat-num" style="color:#16a34a;" id="stOk">0</div>
-            <div class="stat-lbl">Kirildi</div>
-          </div>
-          <div>
-            <div class="stat-num" style="color:#dc2626;" id="stErr">0</div>
-            <div class="stat-lbl">Xato</div>
-          </div>
-          <div>
-            <div class="stat-num" id="stLeft">0</div>
-            <div class="stat-lbl">Qoldi</div>
-          </div>
+        <div class="stats-grid">
+          <div class="stat-item"><div class="stat-num" id="sTotal">0</div><div class="stat-name">Jami</div></div>
+          <div class="stat-item"><div class="stat-num" style="color: var(--green-ink);" id="sOk">0</div><div class="stat-name">Kirildi</div></div>
+          <div class="stat-item"><div class="stat-num" style="color: var(--red-ink);" id="sErr">0</div><div class="stat-name">Xato</div></div>
+          <div class="stat-item"><div class="stat-num" id="sLeft">0</div><div class="stat-name">Qoldi</div></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="subtitle" style="font-weight:700; margin-bottom:8px;">▤ TIZIM HISOBOTI</div>
-        <div class="log-box" id="logBox">Tizim tayyor. Jarayonni boshlash tugmasini bosing...</div>
+        <div class="app-sub" style="font-weight: 800; color: var(--ink); margin-bottom: 8px;">▤ EMAKTAB TIZIM HISOBOTI</div>
+        <div class="report-box" id="reportBox">Tizim tayyor. Jarayonni boshlash tugmasini bosing...</div>
       </div>
     </div>
 
-    <!-- AKKAUNTLAR BAZASI -->
-    <div id="viewBase" class="hidden">
+    <div id="sectionBase" class="hidden">
       <div class="card">
         <div class="row" style="margin-bottom: 10px;">
-          <button class="btn btn-dark col" onclick="addLog('Yangi akkaunt qo‘shish tanlandi.')">+ Akkaunt Qo'shish</button>
-          <button class="btn col" onclick="addLog('Akkauntlar ro‘yxati yangilandi.')">↻ Yangilash</button>
+          <button class="btn btn-primary col" onclick="openAddAccount()">+ Akkaunt Qo'shish</button>
+          <button class="btn btn-soft-blue col" onclick="openImport()">⬇ Import (1200)</button>
         </div>
-        <input class="input" type="text" placeholder="Sinf, ism yoki login bo'yicha qidirish..." oninput="addLog('Qidiruv: ' + this.value)" />
-        <strong>Sinflar bo'limi</strong>
-        <div class="subtitle">Sinf bo'yicha saralash va amallarni bajarish</div>
-        <div class="chips">
-          <button class="chip active" onclick="setFilter(this, 'Barchasi (8)')">Barchasi (8)</button>
-          <button class="chip" onclick="setFilter(this, '11-b (3)')">11-b (3)</button>
-          <button class="chip" onclick="setFilter(this, '11b (4)')">11b (4)</button>
-          <button class="chip" onclick="setFilter(this, 'Sinf ko‘rsatilmagan')">Sinf ko'rsatilmagan</button>
+        <div class="row" style="margin-bottom: 11px;">
+          <button class="btn col" onclick="renderList()">↻ Yangilash</button>
+          <button class="btn btn-soft-red col" onclick="wipeAccounts()">🗑 Tozalash</button>
         </div>
-        <button class="btn btn-dark" style="width:100%; margin-top:10px;" onclick="addLog('Excel fayl tayyorlanmoqda...')">Barcha sinflarni Excelga yuklash</button>
+
+        <input type="text" id="searchBox" class="input" placeholder="Sinf, ism yoki login bo'yicha qidirish..." oninput="renderList()" />
+
+        <strong style="font-size: 14px;">Sinflar bo'limi</strong>
+        <p class="app-sub">Sinf bo'yicha saralash va amallarni bajarish</p>
+        <div class="chips" id="filterChips"></div>
+
+        <button class="btn btn-primary" style="width: 100%; margin-top: 12px;" onclick="downloadCsv()">
+          Barcha sinflarni CSV / Excelga yuklash
+        </button>
       </div>
 
-      <div class="acc-card">
-        <div class="acc-top">
-          <div><span class="badge" style="background:#f3f4f6;color:#374151;">Sinf yo'q</span> <strong>Zevar</strong></div>
-          <span class="badge">KIRILDI</span>
-        </div>
-        <div class="cred-row">
-          <div class="cred-box"><div class="subtitle">LOGIN</div><strong>zevar.maxmudova</strong></div>
-          <div class="cred-box"><div class="subtitle">PAROL</div><strong>Maktab27</strong></div>
-        </div>
-        <div class="status-ok">Kirildi (21:49)</div>
-        <div class="row">
-          <button class="btn col" onclick="addLog('Zevar akkaunti uchun kirish bajarildi.')">↻ Kirish</button>
-          <button class="btn col" onclick="addLog('Zevar ma’lumotlari tahrirlanmoqda.')">✎ Tahrirlash</button>
-          <button class="btn btn-danger col" onclick="addLog('O‘chirish tanlandi.')">🗑 O'chirish</button>
+      <div class="card" style="padding: 11px 15px;">
+        <div class="flex-between">
+          <span class="app-sub" id="summaryLine" style="margin: 0; font-weight: 700; color: var(--ink);">Jami: 0 ta</span>
+          <span class="app-sub" style="margin: 0;">Limit: 1200 ta</span>
         </div>
       </div>
 
-      <div class="acc-card">
-        <div class="acc-top">
-          <div><span class="badge" style="background:#eef4ff;color:#1d4ed8;">11-b</span> <strong>gulmira_mallayeva</strong></div>
-          <span class="badge">KIRILDI</span>
-        </div>
-      </div>
+      <div id="listContainer"></div>
     </div>
   </div>
 
-  <script>
-    let currentSpeed = '2x';
-    let timer = null;
-
-    function switchTab(tab) {
-      const isLogin = tab === 'login';
-      document.getElementById('tabLogin').classList.toggle('active', isLogin);
-      document.getElementById('tabBase').classList.toggle('active', !isLogin);
-      document.getElementById('viewLogin').classList.toggle('hidden', !isLogin);
-      document.getElementById('viewBase').classList.toggle('hidden', isLogin);
-    }
-
-    function setSpeed(el, speed) {
-      document.querySelectorAll('#speedChips .chip').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      currentSpeed = speed;
-      addLog('Tezlik tanlandi: ' + speed);
-    }
-
-    function setFilter(el, name) {
-      el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      addLog('Filtr: ' + name);
-    }
-
-    function addLog(msg) {
-      const box = document.getElementById('logBox');
-      if (!box) return;
-      const time = new Date().toTimeString().slice(0, 8);
-      if (box.textContent.startsWith('Tizim tayyor')) box.textContent = '';
-      box.textContent = `[${time}] ${msg}\n` + box.textContent;
-    }
-
-    function startProcess() {
-      stopProcess();
-      let total = 8, ok = 0, err = 0;
-      document.getElementById('stTotal').textContent = total;
-      document.getElementById('stOk').textContent = 0;
-      document.getElementById('stErr').textContent = 0;
-      document.getElementById('stLeft').textContent = total;
-      addLog(`Jarayon boshlandi (tezlik: ${currentSpeed})...`);
-
-      timer = setInterval(() => {
-        if (ok + err >= total) {
-          stopProcess();
-          addLog('Jarayon yakunlandi.');
-          return;
-        }
-        ok += 1;
-        document.getElementById('stOk').textContent = ok;
-        document.getElementById('stLeft').textContent = total - (ok + err);
-        addLog(`Akkaunt #${ok} muvaffaqiyatli kirdi.`);
-      }, 700);
-    }
-
-    function stopProcess() {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-        addLog('Jarayon to‘xtatildi.');
-      }
-    }
-  </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>eMaktab AutoLogin</title>
-  <style>
-    :root {
-      --bg: #f4f6fa;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --dark: #0f172a;
-      --green-bg: #dcfce7;
-      --green-text: #15803d;
-      --red-text: #dc2626;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
-    .container { max-width: 520px; margin: 0 auto; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .shield {
-      width: 34px; height: 34px; border-radius: 9px;
-      background: #081329; color: #fff;
-      display: flex; align-items: center; justify-content: center; font-weight: bold;
-    }
-    .title { font-size: 16px; font-weight: 700; margin: 0; }
-    .subtitle { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
-    .btn {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-dark { background: var(--dark); color: #fff; border-color: var(--dark); }
-    .btn-danger { color: var(--red-text); border-color: #fecaca; background: #fff5f5; }
-    .row { display: flex; gap: 10px; }
-    .col { flex: 1; }
-    .badge {
-      background: var(--green-bg); color: var(--green-text);
-      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
-    }
-    .tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: #eef2f7; padding: 4px; border-radius: 12px; margin-bottom: 12px;
-    }
-    .tab {
-      border: none; background: transparent; padding: 10px; border-radius: 9px;
-      font-weight: 600; font-size: 13px; color: var(--muted); cursor: pointer;
-    }
-    .tab.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .chip {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      padding: 8px 12px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .chip.active { background: var(--dark); color: #fff; border-color: var(--dark); }
-    .info-box {
-      background: #eef4ff; color: #1d4ed8; font-size: 12px; font-weight: 600;
-      padding: 10px; border-radius: 9px; margin-top: 10px; text-align: center;
-    }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
-    .stat-num { font-size: 20px; font-weight: 700; }
-    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .log-box {
-      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px; min-height: 90px; font-size: 13px; color: var(--muted);
-      white-space: pre-line;
-    }
-    .input {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 13px; margin-bottom: 10px; background: #fff;
-    }
-    .acc-card {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; background: #fff;
-    }
-    .acc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .cred-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .cred-box { background: #f3f4f6; padding: 8px; border-radius: 8px; font-size: 12px; }
-    .status-ok {
-      background: #ecfdf5; color: #047857; font-size: 12px; font-weight: 600;
-      padding: 7px 10px; border-radius: 8px; margin-bottom: 8px;
-    }
-    .hidden { display: none; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="card">
-      <div class="header">
-        <div class="brand">
-          <div class="shield">✓</div>
-          <div>
-            <h1 class="title">eMaktab AutoLogin</h1>
-            <p class="subtitle">Avtomatlashtirilgan faollik tizimi</p>
-          </div>
-        </div>
-        <button class="btn" onclick="addLog('Chiqish tugmasi bosildi.')">Chiqish</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="header" style="margin-bottom: 10px;">
-        <strong>Mijoz: sinov</strong>
-        <span class="badge">FAOL</span>
-      </div>
+  <!-- MODAL: SINGLE -->
+  <div class="modal-bg" id="modalSingle">
+    <div class="modal-card">
+      <h3 id="modalSingleTitle" style="margin: 0 0 12px; font-size: 17px; font-weight: 800;">Akkaunt Qo'shish</h3>
+      <input type="hidden" id="editId" />
+      <label class="field-lbl">Sinf</label>
+      <input type="text" id="fClass" class="input" placeholder="Masalan: 11-b" />
+      <label class="field-lbl">Ism / Familiya</label>
+      <input type="text" id="fName" class="input" placeholder="Masalan: Zevar" />
+      <label class="field-lbl">Login</label>
+      <input type="text" id="fLogin" class="input" placeholder="Masalan: zevar.maxmudova" />
+      <label class="field-lbl">Parol</label>
+      <input type="text" id="fPass" class="input" placeholder="Masalan: Maktab27" />
       <div class="row">
-        <div class="col">
-          <div class="subtitle">Haftalik limit</div>
-          <div style="font-weight: 700; margin-top: 2px;">Haftalik: 1 / 3 ta qoldi</div>
-        </div>
-        <div class="col">
-          <div class="subtitle">Akkauntlar bazasi</div>
-          <div style="font-weight: 700; margin-top: 2px;" id="accCountText">Akkauntlar: 8 / 1000 ta</div>
-        </div>
+        <button class="btn col" onclick="closeModal('modalSingle')">Bekor qilish</button>
+        <button class="btn btn-primary col" onclick="saveAccount()">Saqlash</button>
       </div>
     </div>
+  </div>
 
-    <div class="tabs">
-      <button class="tab active" id="tabLogin" onclick="switchTab('login')">Avtomatik Kirish</button>
-      <button class="tab" id="tabBase" onclick="switchTab('base')">Akkauntlar Bazasi</button>
-    </div>
-
-    <!-- AVTOMATIK KIRISH -->
-    <div id="viewLogin">
-      <div class="card">
-        <strong>Parallel oqimlar va tezlik</strong>
-        <div class="subtitle">Bir vaqtda ishlovchi parallel login oqimlari soni</div>
-        <div class="chips" id="speedChips">
-          <button class="chip" onclick="setSpeed(this, '1x')">1x</button>
-          <button class="chip active" onclick="setSpeed(this, '2x')">2x</button>
-          <button class="chip" onclick="setSpeed(this, '3x')">3x</button>
-          <button class="chip" onclick="setSpeed(this, '5x')">5x</button>
-          <button class="chip" onclick="setSpeed(this, '10x')">10x</button>
-        </div>
+  <!-- MODAL: IMPORT -->
+  <div class="modal-bg" id="modalImport">
+    <div class="modal-card">
+      <h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 800;">Akkauntlarni Import Qilish</h3>
+      <p class="app-sub" style="margin-bottom: 10px;">1200 tagacha login va parolni tez qo'shing</p>
+      <div class="guide-box">
+        Har qatorga bitta akkaunt kiriting:<br/>
+        • <code>11-b, Zevar, zevar.login, Parol123</code><br/>
+        • <code>zevar.login:Parol123</code> yoki <code>zevar.login Parol123</code>
       </div>
-
-      <div class="card">
-        <div class="header">
-          <div>
-            <strong>Ishlatiladigan sinflar</strong>
-            <div class="subtitle">Faqat tanlangan sinflar login jarayonini bajaradi</div>
-          </div>
-          <button class="btn" onclick="addLog('Sinflar tanlash oynasi ochildi.')">Sinflarni tanlash</button>
-        </div>
-        <div class="info-box">Barcha sinflar tanlangan (3 ta sinf, 8 ta akkaunt)</div>
-      </div>
-
-      <div class="card">
-        <div class="row">
-          <button class="btn btn-dark col" onclick="startProcess()">▶ Jarayonni Boshlash</button>
-          <button class="btn btn-danger col" onclick="stopProcess()">■ To'xtatish</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="stats">
-          <div>
-            <div class="stat-num" id="stTotal">0</div>
-            <div class="stat-lbl">Jami</div>
-          </div>
-          <div>
-            <div class="stat-num" style="color:#16a34a;" id="stOk">0</div>
-            <div class="stat-lbl">Kirildi</div>
-          </div>
-          <div>
-            <div class="stat-num" style="color:#dc2626;" id="stErr">0</div>
-            <div class="stat-lbl">Xato</div>
-          </div>
-          <div>
-            <div class="stat-num" id="stLeft">0</div>
-            <div class="stat-lbl">Qoldi</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="subtitle" style="font-weight:700; margin-bottom:8px;">▤ TIZIM HISOBOTI</div>
-        <div class="log-box" id="logBox">Tizim tayyor. Jarayonni boshlash tugmasini bosing...</div>
+      <label class="field-lbl">Standart sinf</label>
+      <input type="text" id="impClass" class="input" value="11-b" />
+      <label class="field-lbl">.CSV yoki .TXT fayl tanlash</label>
+      <input type="file" id="impFile" class="input" accept=".csv,.txt" onchange="readFile(event)" />
+      <label class="field-lbl">Ro'yxatni joylashtiring</label>
+      <textarea id="impText" class="textarea" placeholder="11-b, Zevar, zevar.maxmudova, Maktab27"></textarea>
+      <div class="row">
+        <button class="btn col" onclick="closeModal('modalImport')">Yopish</button>
+        <button class="btn btn-primary col" onclick="doImport()">Import Qilish</button>
       </div>
     </div>
+  </div>
 
-    <!-- AKKAUNTLAR BAZASI -->
-    <div id="viewBase" class="hidden">
-      <div class="card">
-        <div class="row" style="margin-bottom: 10px;">
-          <button class="btn btn-dark col" onclick="addLog('Yangi akkaunt qo‘shish tanlandi.')">+ Akkaunt Qo'shish</button>
-          <button class="btn col" onclick="addLog('Akkauntlar ro‘yxati yangilandi.')">↻ Yangilash</button>
-        </div>
-        <input class="input" type="text" placeholder="Sinf, ism yoki login bo'yicha qidirish..." oninput="addLog('Qidiruv: ' + this.value)" />
-        <strong>Sinflar bo'limi</strong>
-        <div class="subtitle">Sinf bo'yicha saralash va amallarni bajarish</div>
-        <div class="chips">
-          <button class="chip active" onclick="setFilter(this, 'Barchasi (8)')">Barchasi (8)</button>
-          <button class="chip" onclick="setFilter(this, '11-b (3)')">11-b (3)</button>
-          <button class="chip" onclick="setFilter(this, '11b (4)')">11b (4)</button>
-          <button class="chip" onclick="setFilter(this, 'Sinf ko‘rsatilmagan')">Sinf ko'rsatilmagan</button>
-        </div>
-        <button class="btn btn-dark" style="width:100%; margin-top:10px;" onclick="addLog('Excel fayl tayyorlanmoqda...')">Barcha sinflarni Excelga yuklash</button>
-      </div>
-
-      <div class="acc-card">
-        <div class="acc-top">
-          <div><span class="badge" style="background:#f3f4f6;color:#374151;">Sinf yo'q</span> <strong>Zevar</strong></div>
-          <span class="badge">KIRILDI</span>
-        </div>
-        <div class="cred-row">
-          <div class="cred-box"><div class="subtitle">LOGIN</div><strong>zevar.maxmudova</strong></div>
-          <div class="cred-box"><div class="subtitle">PAROL</div><strong>Maktab27</strong></div>
-        </div>
-        <div class="status-ok">Kirildi (21:49)</div>
-        <div class="row">
-          <button class="btn col" onclick="addLog('Zevar akkaunti uchun kirish bajarildi.')">↻ Kirish</button>
-          <button class="btn col" onclick="addLog('Zevar ma’lumotlari tahrirlanmoqda.')">✎ Tahrirlash</button>
-          <button class="btn btn-danger col" onclick="addLog('O‘chirish tanlandi.')">🗑 O'chirish</button>
-        </div>
-      </div>
-
-      <div class="acc-card">
-        <div class="acc-top">
-          <div><span class="badge" style="background:#eef4ff;color:#1d4ed8;">11-b</span> <strong>gulmira_mallayeva</strong></div>
-          <span class="badge">KIRILDI</span>
-        </div>
+  <!-- MODAL: CLASSES -->
+  <div class="modal-bg" id="modalClasses">
+    <div class="modal-card">
+      <h3 style="margin: 0 0 10px; font-size: 17px; font-weight: 800;">Ishlatiladigan sinflar</h3>
+      <div id="classChecks" style="margin-bottom: 12px;"></div>
+      <div class="row">
+        <button class="btn col" onclick="closeModal('modalClasses')">Yopish</button>
+        <button class="btn btn-primary col" onclick="saveClassSelection()">Qo'llash</button>
       </div>
     </div>
   </div>
 
   <script>
-    let currentSpeed = '2x';
-    let timer = null;
+    const LIMIT_MAX = 1200;
+    const KEY_DATA = 'emaktab_autologin_real_v1';
 
-    function switchTab(tab) {
-      const isLogin = tab === 'login';
-      document.getElementById('tabLogin').classList.toggle('active', isLogin);
-      document.getElementById('tabBase').classList.toggle('active', !isLogin);
-      document.getElementById('viewLogin').classList.toggle('hidden', !isLogin);
-      document.getElementById('viewBase').classList.toggle('hidden', isLogin);
+    let items = [];
+    let filterClass = 'ALL';
+    let selectedRunClasses = null;
+    let speedVal = '2x';
+
+    let isRunning = false;
+    let runQueue = [];
+    let runIdx = 0;
+    let okCount = 0;
+    let errCount = 0;
+    let activeAccount = null;
+
+    function initData() {
+      try {
+        const saved = localStorage.getItem(KEY_DATA);
+        if (saved) {
+          const arr = JSON.parse(saved);
+          if (Array.isArray(arr)) {
+            items = arr.slice(0, LIMIT_MAX);
+            return;
+          }
+        }
+      } catch (e) {}
+
+      items = [
+        { id: '1', className: "Sinf yo'q", name: 'Zevar', login: 'zevar.maxmudova', password: 'Maktab27', status: 'TAYYOR', note: 'Tayyor' },
+        { id: '2', className: '11-b', name: 'gulmira_mallayeva', login: 'gulmira_mallayeva', password: 'Maktab27', status: 'TAYYOR', note: 'Tayyor' }
+      ];
+      persistData();
     }
 
-    function setSpeed(el, speed) {
+    function persistData() {
+      localStorage.setItem(KEY_DATA, JSON.stringify(items.slice(0, LIMIT_MAX)));
+      refreshHeaderStats();
+    }
+
+    function refreshHeaderStats() {
+      document.getElementById('counterDisplay').textContent = `Akkauntlar: ${items.length} / ${LIMIT_MAX} ta`;
+      refreshBanner();
+    }
+
+    function setTab(tab) {
+      const loginMode = tab === 'login';
+      document.getElementById('tabLogin').classList.toggle('active', loginMode);
+      document.getElementById('tabBase').classList.toggle('active', !loginMode);
+      document.getElementById('sectionLogin').classList.toggle('hidden', !loginMode);
+      document.getElementById('sectionBase').classList.toggle('hidden', loginMode);
+      if (!loginMode) renderList();
+    }
+
+    function pickSpeed(el, val) {
       document.querySelectorAll('#speedChips .chip').forEach(c => c.classList.remove('active'));
       el.classList.add('active');
-      currentSpeed = speed;
-      addLog('Tezlik tanlandi: ' + speed);
+      speedVal = val;
+      addLog(`Tezlik tanlandi: ${val}`);
     }
 
-    function setFilter(el, name) {
-      el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      addLog('Filtr: ' + name);
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openAddAccount() {
+      if (items.length >= LIMIT_MAX) return alert(`Maksimal limit (${LIMIT_MAX} ta) to'lgan!`);
+      document.getElementById('modalSingleTitle').textContent = 'Yangi Akkaunt Qo\'shish';
+      document.getElementById('editId').value = '';
+      document.getElementById('fClass').value = '';
+      document.getElementById('fName').value = '';
+      document.getElementById('fLogin').value = '';
+      document.getElementById('fPass').value = '';
+      openModal('modalSingle');
     }
 
-    function addLog(msg) {
-      const box = document.getElementById('logBox');
-      if (!box) return;
-      const time = new Date().toTimeString().slice(0, 8);
-      if (box.textContent.startsWith('Tizim tayyor')) box.textContent = '';
-      box.textContent = `[${time}] ${msg}\n` + box.textContent;
+    function openEditAccount(id) {
+      const a = items.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('modalSingleTitle').textContent = 'Akkauntni Tahrirlash';
+      document.getElementById('editId').value = a.id;
+      document.getElementById('fClass').value = a.className;
+      document.getElementById('fName').value = a.name;
+      document.getElementById('fLogin').value = a.login;
+      document.getElementById('fPass').value = a.password;
+      openModal('modalSingle');
+    }
+
+    function saveAccount() {
+      const id = document.getElementById('editId').value.trim();
+      const className = document.getElementById('fClass').value.trim() || "Sinf yo'q";
+      const login = document.getElementById('fLogin').value.trim();
+      const password = document.getElementById('fPass').value.trim();
+      const name = document.getElementById('fName').value.trim() || login;
+
+      if (!login || !password) return alert('Login va Parolni kiriting!');
+
+      if (id) {
+        const idx = items.findIndex(x => x.id === id);
+        if (idx !== -1) {
+          items[idx] = { ...items[idx], className, name, login, password };
+          persistData();
+          renderList();
+          closeModal('modalSingle');
+          addLog(`Yangilandi: ${login}`);
+        }
+        return;
+      }
+
+      items.unshift({
+        id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        className, name, login, password,
+        status: 'TAYYOR', note: "Qo'shildi"
+      });
+      persistData();
+      renderList();
+      closeModal('modalSingle');
+      addLog(`Qo'shildi: ${login} (${className})`);
+    }
+
+    function openImport() {
+      document.getElementById('impText').value = '';
+      document.getElementById('impFile').value = '';
+      openModal('modalImport');
+    }
+
+    function readFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => { document.getElementById('impText').value = ev.target.result || ''; };
+      r.readAsText(file, 'utf-8');
+    }
+
+    function parseRow(line, defClass) {
+      const s = line.trim();
+      if (!s) return null;
+      if (s.includes(':')) {
+        const pos = s.indexOf(':');
+        return { className: defClass, name: s.slice(0, pos).trim(), login: s.slice(0, pos).trim(), password: s.slice(pos + 1).trim() };
+      }
+      const delim = s.includes('|') ? '|' : s.includes(',') ? ',' : s.includes(';') ? ';' : null;
+      const p = (delim ? s.split(delim) : s.split(/\s+/)).map(x => x.trim()).filter(Boolean);
+      if (p.length < 2) return null;
+      if (p.length >= 4) return { className: p[0], name: p[1], login: p[2], password: p[3] };
+      if (p.length === 3) return { className: defClass, name: p[0], login: p[1], password: p[2] };
+      return { className: defClass, name: p[0], login: p[0], password: p[1] };
+    }
+
+    function doImport() {
+      const raw = document.getElementById('impText').value || '';
+      const defClass = document.getElementById('impClass').value.trim() || "Sinf yo'q";
+      const left = LIMIT_MAX - items.length;
+      if (left <= 0) return alert(`Limit (${LIMIT_MAX}) to'lgan!`);
+
+      let added = 0;
+      for (const line of raw.split(/\r?\n/)) {
+        if (added >= left) break;
+        const parsed = parseRow(line, defClass);
+        if (parsed && parsed.login && parsed.password) {
+          items.push({
+            id: 'imp_' + Date.now() + '_' + added + '_' + Math.random().toString(36).slice(2, 5),
+            ...parsed, status: 'TAYYOR', note: 'Import qilindi'
+          });
+          added++;
+        }
+      }
+      if (!added) return alert("Mos login/parol qatorlari topilmadi.");
+      persistData();
+      renderList();
+      closeModal('modalImport');
+      addLog(`${added} ta akkaunt import qilindi.`);
+    }
+
+    function removeItem(id) {
+      items = items.filter(x => x.id !== id);
+      persistData();
+      renderList();
+    }
+
+    function wipeAccounts() {
+      if (!items.length || !confirm("Barcha akkauntlarni o'chirishni xohlaysizmi?")) return;
+      items = [];
+      filterClass = 'ALL';
+      persistData();
+      renderList();
+      addLog("Bazadagi akkauntlar tozalandi.");
+    }
+
+    function classSummary() {
+      const m = new Map();
+      for (const x of items) {
+        const c = x.className || "Sinf yo'q";
+        m.set(c, (m.get(c) || 0) + 1);
+      }
+      return Array.from(m.entries());
+    }
+
+    function renderFilterChips() {
+      const box = document.getElementById('filterChips');
+      let out = `<button class="chip ${filterClass === 'ALL' ? 'active' : ''}" onclick="setFilter('ALL')">Barchasi (${items.length})</button>`;
+      for (const [cls, cnt] of classSummary()) {
+        const esc = cls.replace(/'/g, "\\'");
+        out += `<button class="chip ${filterClass === cls ? 'active' : ''}" onclick="setFilter('${esc}')">${escText(cls)} (${cnt})</button>`;
+      }
+      box.innerHTML = out;
+    }
+
+    function setFilter(cls) {
+      filterClass = cls;
+      renderList();
+    }
+
+    function renderList() {
+      renderFilterChips();
+      const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+      const visible = items.filter(x => {
+        const okClass = filterClass === 'ALL' || (x.className || "Sinf yo'q") === filterClass;
+        if (!okClass) return false;
+        if (!q) return true;
+        return (x.className || '').toLowerCase().includes(q) ||
+               (x.name || '').toLowerCase().includes(q) ||
+               (x.login || '').toLowerCase().includes(q);
+      });
+
+      document.getElementById('summaryLine').textContent = `Jami: ${items.length} ta (Ko'rsatilmoqda: ${visible.length} ta)`;
+      const wrap = document.getElementById('listContainer');
+      if (!visible.length) {
+        wrap.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">Akkauntlar topilmadi.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = visible.map(x => {
+        const badgeCls = x.status === 'KIRILDI' ? 'badge-green' : (x.status === 'XATO' ? 'badge-red' : 'badge-neutral');
+        const noteCls = x.status === 'KIRILDI' ? 'note-ok' : (x.status === 'XATO' ? 'note-err' : 'note-wait');
+        return `
+          <div class="acc-card">
+            <div class="acc-top">
+              <div>
+                <span class="badge badge-neutral">${escText(x.className)}</span>
+                <strong style="margin-left: 6px; font-size: 14.5px;">${escText(x.name)}</strong>
+              </div>
+              <span class="badge ${badgeCls}">${escText(x.status)}</span>
+            </div>
+            <div class="cred-row">
+              <div class="cred-pill"><div class="cred-k">LOGIN</div><div class="cred-v">${escText(x.login)}</div></div>
+              <div class="cred-pill"><div class="cred-k">PAROL</div><div class="cred-v">${escText(x.password)}</div></div>
+            </div>
+            <div class="acc-note ${noteCls}">${escText(x.note || 'Tayyor')}</div>
+            <div class="row">
+              <button class="btn col" onclick="loginOne('${x.id}')">↻ Kirish</button>
+              <button class="btn col" onclick="openEditAccount('${x.id}')">✎ Tahrirlash</button>
+              <button class="btn btn-soft-red col" onclick="removeItem('${x.id}')">🗑 O'chirish</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openClassModal() {
+      const list = classSummary();
+      const box = document.getElementById('classChecks');
+      box.innerHTML = list.length ? list.map(([cls, cnt]) => {
+        const chk = !selectedRunClasses || selectedRunClasses.includes(cls) ? 'checked' : '';
+        return `<label style="display:flex;align-items:center;gap:8px;padding:7px 0;font-weight:700;font-size:13.5px;">
+          <input type="checkbox" class="cls-pick" value="${escText(cls)}" ${chk} />
+          <span>${escText(cls)} (${cnt} ta)</span>
+        </label>`;
+      }).join('') : `<p class="app-sub">Hozircha sinflar yo'q.</p>`;
+      openModal('modalClasses');
+    }
+
+    function saveClassSelection() {
+      const chosen = Array.from(document.querySelectorAll('.cls-pick')).filter(cb => cb.checked).map(cb => cb.value);
+      const all = classSummary();
+      selectedRunClasses = (!all.length || chosen.length === all.length) ? null : chosen;
+      refreshBanner();
+      closeModal('modalClasses');
+    }
+
+    function refreshBanner() {
+      const target = getQueue();
+      document.getElementById('classBanner').textContent = selectedRunClasses
+        ? `Tanlangan: ${selectedRunClasses.join(', ')} (${target.length} ta akkaunt)`
+        : `Barcha sinflar tanlangan (${classSummary().length} ta sinf, ${target.length} ta akkaunt)`;
+    }
+
+    function getQueue() {
+      return selectedRunClasses
+        ? items.filter(x => selectedRunClasses.includes(x.className || "Sinf yo'q"))
+        : items;
+    }
+
+    function triggerNativeLogin(acc) {
+      activeAccount = acc;
+      if (window.AndroidBridge && typeof window.AndroidBridge.loginEmaktab === 'function') {
+        window.AndroidBridge.loginEmaktab(acc.login, acc.password);
+      } else {
+        setTimeout(() => {
+          window.onNativeLoginResult(false, "Faqat Android APK ichida eMaktabga ulanadi");
+        }, 400);
+      }
+    }
+
+    window.onNativeLoginResult = function(success, message) {
+      if (!activeAccount) return;
+      const acc = activeAccount;
+      activeAccount = null;
+
+      const tm = new Date().toTimeString().slice(0, 5);
+      if (success) {
+        okCount++;
+        acc.status = 'KIRILDI';
+        acc.note = `Kirildi (${tm}) — ${message}`;
+        addLog(`[${runIdx}/${runQueue.length}] Login: ${acc.login} | Parol: ${acc.password} -> KIRILDI`);
+      } else {
+        errCount++;
+        acc.status = 'XATO';
+        acc.note = `Xato (${tm}) — ${message}`;
+        addLog(`[${runIdx}/${runQueue.length}] Login: ${acc.login} | Parol: ${acc.password} -> XATO (${message})`);
+      }
+
+      persistData();
+      document.getElementById('sOk').textContent = okCount;
+      document.getElementById('sErr').textContent = errCount;
+      document.getElementById('sLeft').textContent = Math.max(0, runQueue.length - (okCount + errCount));
+
+      if (!isRunning) return;
+
+      const waitMap = { '1x': 1200, '2x': 800, '3x': 500, '5x': 300, '10x': 150 };
+      setTimeout(processNextInQueue, waitMap[speedVal] || 700);
+    };
+
+    function processNextInQueue() {
+      if (!isRunning) return;
+      if (runIdx >= runQueue.length) {
+        isRunning = false;
+        addLog(`✔ Jarayon yakunlandi. Kirildi: ${okCount}, Xato: ${errCount}`);
+        return;
+      }
+      const nextAcc = runQueue[runIdx++];
+      addLog(`Kirilmoqda (${runIdx}/${runQueue.length}): ${nextAcc.login}...`);
+      triggerNativeLogin(nextAcc);
+    }
+
+    function loginOne(id) {
+      const acc = items.find(x => x.id === id);
+      if (!acc) return;
+      setTab('login');
+      isRunning = false;
+      runQueue = [acc];
+      runIdx = 1;
+      okCount = 0;
+      errCount = 0;
+      document.getElementById('sTotal').textContent = 1;
+      document.getElementById('sOk').textContent = 0;
+      document.getElementById('sErr').textContent = 0;
+      document.getElementById('sLeft').textContent = 1;
+      addLog(`Tekshirilmoqda: ${acc.login}...`);
+      triggerNativeLogin(acc);
     }
 
     function startProcess() {
-      stopProcess();
-      let total = 8, ok = 0, err = 0;
-      document.getElementById('stTotal').textContent = total;
-      document.getElementById('stOk').textContent = 0;
-      document.getElementById('stErr').textContent = 0;
-      document.getElementById('stLeft').textContent = total;
-      addLog(`Jarayon boshlandi (tezlik: ${currentSpeed})...`);
+      const q = getQueue().slice();
+      if (!q.length) return alert("Avval akkaunt qo'shing yoki import qiling!");
 
-      timer = setInterval(() => {
-        if (ok + err >= total) {
-          stopProcess();
-          addLog('Jarayon yakunlandi.');
-          return;
-        }
-        ok += 1;
-        document.getElementById('stOk').textContent = ok;
-        document.getElementById('stLeft').textContent = total - (ok + err);
-        addLog(`Akkaunt #${ok} muvaffaqiyatli kirdi.`);
-      }, 700);
+      isRunning = true;
+      runQueue = q;
+      runIdx = 0;
+      okCount = 0;
+      errCount = 0;
+
+      document.getElementById('sTotal').textContent = q.length;
+      document.getElementById('sOk').textContent = 0;
+      document.getElementById('sErr').textContent = 0;
+      document.getElementById('sLeft').textContent = q.length;
+
+      addLog(`▶ eMaktabga haqiqiy kirish boshlandi (${q.length} ta akkaunt)...`);
+      processNextInQueue();
     }
 
     function stopProcess() {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-        addLog('Jarayon to‘xtatildi.');
+      isRunning = false;
+      activeAccount = null;
+      if (window.AndroidBridge && typeof window.AndroidBridge.cancelLogin === 'function') {
+        window.AndroidBridge.cancelLogin();
       }
+      persistData();
+      addLog("■ Jarayon to'xtatildi.");
     }
+
+    function downloadCsv() {
+      if (!items.length) return alert("Akkauntlar yo'q!");
+      const lines = ['Sinf,Ism,Login,Parol,Holat'];
+      for (const x of items) {
+        lines.push([x.className, x.name, x.login, x.password, x.status]
+          .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      }
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'emaktab_akkauntlar.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function addLog(msg) {
+      const box = document.getElementById('reportBox');
+      if (!box) return;
+      const t = new Date().toTimeString().slice(0, 8);
+      if (box.textContent.startsWith('Tizim tayyor')) box.textContent = '';
+      box.textContent = `[${t}] ${msg}\n` + box.textContent;
+    }
+
+    function escText(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    initData();
+    renderList();
   </script>
 </body>
 </html>
-
