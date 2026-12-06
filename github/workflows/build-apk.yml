@@ -1,4 +1,3 @@
-
 name: Build Android APK
 
 on:
@@ -32,3 +31,4 @@ jobs:
         with:
           name: eMaktab-AutoLogin-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
