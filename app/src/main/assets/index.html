@@ -280,7 +280,6 @@
   </style>
 </head>
 <body>
-  <!-- MAKTAB AUTO LOGIN KIRISH EKRANI -->
   <div class="login-showcase-wrap hidden" id="authScreen">
     <div class="login-window">
       <div class="win-topbar">
@@ -371,7 +370,6 @@
     </div>
   </div>
 
-  <!-- ASOSIY DASTUR -->
   <div class="app" id="mainApp">
     <div class="card">
       <div class="flex-between">
@@ -496,7 +494,6 @@
     </div>
   </div>
 
-  <!-- MODAL: ALOHIDA AKKAUNT -->
   <div class="modal-bg" id="modalSingle">
     <div class="modal-card">
       <h3 id="modalSingleTitle" style="margin: 0 0 12px; font-size: 17px; font-weight: 800; color: var(--em-blue);">Akkaunt Qo'shish</h3>
@@ -516,7 +513,6 @@
     </div>
   </div>
 
-  <!-- MODAL: OSON IMPORT (BIR XIL PAROL + HAR QANDAY FAYL) -->
   <div class="modal-bg" id="modalImport">
     <div class="modal-card">
       <h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 800; color: var(--em-blue);">Oson Import (Bir xil parol)</h3>
@@ -554,7 +550,6 @@
     </div>
   </div>
 
-  <!-- MODAL: SINFLAR -->
   <div class="modal-bg" id="modalClasses">
     <div class="modal-card">
       <h3 style="margin: 0 0 10px; font-size: 17px; font-weight: 800; color: var(--em-blue);">Ishlatiladigan sinflar</h3>
@@ -566,7 +561,6 @@
     </div>
   </div>
 
-  <!-- MODAL: PAROLNI O'ZGARTIRISH -->
   <div class="modal-bg" id="modalPin">
     <div class="modal-card">
       <h3 style="margin: 0 0 10px; font-size: 17px; font-weight: 800; color: var(--em-blue);">Himoya Parolini Yangilash</h3>
@@ -937,13 +931,11 @@
       const parts = (delim ? s.split(delim) : s.split(/\s+/)).map(x => x.trim()).filter(Boolean);
       if (!parts.length) return null;
 
-      // Agar faqat 1 ta so'z (login) bo'lsa -> umumiy parol ishlatiladi
       if (parts.length === 1) {
         if (!sharedPass) return null;
         return { className: defClass, name: parts[0], login: parts[0], password: sharedPass };
       }
 
-      // Agar 2 ta bo'lsa: ikkinchisi parolga o'xshasa -> login + parol, aks holda -> ism + login (umumiy parol bilan)
       if (parts.length === 2) {
         if (sharedPass && !parts[1].includes('Maktab') && parts[1].includes('.')) {
           return { className: defClass, name: parts[0], login: parts[1], password: sharedPass };
@@ -1222,13 +1214,26 @@
         lines.push([x.className, x.name, x.login, x.password, x.status]
           .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
       }
-      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const csvText = '\uFEFF' + lines.join('\n');
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.saveExportFile === 'function') {
+        const res = window.AndroidBridge.saveExportFile('emaktab_akkauntlar.csv', csvText);
+        if (res && res.startsWith('OK:')) {
+          const savedPath = res.slice(3);
+          addLog(`Eksport saqlandi: ${savedPath}`);
+          alert(`Fayl Downloads papkasiga saqlandi:\n${savedPath}`);
+          return;
+        }
+      }
+
+      const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = 'emaktab_akkauntlar.csv';
       a.click();
       URL.revokeObjectURL(url);
+      addLog('CSV fayl yuklab olindi.');
     }
 
     function addLog(msg) {
