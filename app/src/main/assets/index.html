@@ -49,7 +49,6 @@
       margin: 0 auto;
     }
 
-    /* KIRISH EKRANI (RASMDAGI DIZAYN ASOSIDA) */
     .login-showcase-wrap {
       max-width: 780px;
       margin: 18px auto 0;
@@ -129,34 +128,14 @@
       letter-spacing: -0.2px;
     }
 
-    .login-panel {
-      padding: 6px 4px;
-    }
-
-    .hero-heading {
-      margin: 0;
-      font-size: 28px;
-      font-weight: 800;
-      color: #0b172a;
-      letter-spacing: -0.5px;
-    }
-
-    .hero-sub {
-      margin: 4px 0 16px;
-      font-size: 14px;
-      color: #334155;
-      font-weight: 500;
-    }
+    .login-panel { padding: 6px 4px; }
+    .hero-heading { margin: 0; font-size: 28px; font-weight: 800; color: #0b172a; letter-spacing: -0.5px; }
+    .hero-sub { margin: 4px 0 16px; font-size: 14px; color: #334155; font-weight: 500; }
 
     .pill-input-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 12px 18px;
-      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 999px;
+      padding: 12px 18px; margin-bottom: 12px;
       box-shadow: 0 2px 8px rgba(15, 33, 55, 0.04);
     }
 
@@ -166,50 +145,21 @@
     }
 
     .pill-input {
-      border: none;
-      outline: none;
-      background: transparent;
-      width: 100%;
-      font-size: 16px;
-      font-weight: 600;
-      color: #1e293b;
+      border: none; outline: none; background: transparent; width: 100%;
+      font-size: 16px; font-weight: 600; color: #1e293b;
     }
 
     .btn-green-pill {
-      width: 100%;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 20px;
+      width: 100%; border: none; border-radius: 999px; padding: 13px 20px;
       background: linear-gradient(180deg, #2eb84c 0%, #22993d 100%);
-      color: #ffffff;
-      font-size: 17px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(34, 153, 61, 0.28);
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      color: #ffffff; font-size: 17px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      cursor: pointer; box-shadow: 0 6px 16px rgba(34, 153, 61, 0.28);
     }
 
-    .btn-green-pill:active {
-      transform: scale(0.98);
-    }
-
-    .btn-green-pill:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    /* ASOSIY DASTUR KARTALARI */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 15px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow-sm);
     }
 
     .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -295,7 +245,7 @@
       color: var(--ink); margin-bottom: 11px; outline: none;
     }
     .input:focus, .textarea:focus { border-color: var(--em-blue); box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.12); }
-    .textarea { min-height: 120px; resize: vertical; font-family: monospace; font-size: 12.5px; }
+    .textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
 
     .acc-card {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
@@ -348,35 +298,24 @@
       <div class="login-body">
         <div class="school-scene">
           <svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
-            <!-- Bulutlar -->
             <ellipse cx="65" cy="34" rx="22" ry="10" fill="#ffffff" opacity="0.9"/>
             <ellipse cx="285" cy="30" rx="25" ry="11" fill="#ffffff" opacity="0.9"/>
-            <!-- Daraxtlar -->
             <rect x="46" y="102" width="10" height="44" rx="4" fill="#8d5828"/>
             <circle cx="51" cy="86" r="28" fill="#4aa644"/>
             <circle cx="35" cy="96" r="20" fill="#5bbd4f"/>
             <circle cx="67" cy="96" r="20" fill="#3c9138"/>
-
             <rect x="304" y="102" width="10" height="44" rx="4" fill="#8d5828"/>
             <circle cx="309" cy="86" r="28" fill="#4aa644"/>
             <circle cx="293" cy="96" r="20" fill="#5bbd4f"/>
             <circle cx="325" cy="96" r="20" fill="#3c9138"/>
-
-            <!-- Yon qanotlar -->
             <rect x="85" y="92" width="58" height="58" rx="4" fill="#f7d588" stroke="#c79e4a" stroke-width="2"/>
             <polygon points="80,92 114,70 148,92" fill="#e58a3c"/>
-
             <rect x="217" y="92" width="58" height="58" rx="4" fill="#f7d588" stroke="#c79e4a" stroke-width="2"/>
             <polygon points="212,92 246,70 280,92" fill="#e58a3c"/>
-
-            <!-- Markaziy bino -->
             <rect x="136" y="68" width="88" height="82" rx="4" fill="#fae09d" stroke="#c79e4a" stroke-width="2"/>
             <polygon points="128,68 180,34 232,68" fill="#e79746"/>
-            <!-- Bayroqcha -->
             <line x1="180" y1="34" x2="180" y2="14" stroke="#475569" stroke-width="2.5"/>
             <polygon points="181,14 202,20 181,26" fill="#dc2626"/>
-
-            <!-- Derazalar -->
             <rect x="148" y="80" width="14" height="16" rx="2" fill="#63b3ed"/>
             <rect x="173" y="80" width="14" height="16" rx="2" fill="#63b3ed"/>
             <rect x="198" y="80" width="14" height="16" rx="2" fill="#63b3ed"/>
@@ -384,8 +323,6 @@
             <rect x="120" y="105" width="13" height="14" rx="2" fill="#63b3ed"/>
             <rect x="227" y="105" width="13" height="14" rx="2" fill="#63b3ed"/>
             <rect x="249" y="105" width="13" height="14" rx="2" fill="#63b3ed"/>
-
-            <!-- Eshik va zinapoya -->
             <rect x="167" y="112" width="26" height="38" rx="3" fill="#2563eb"/>
             <polygon points="160,150 200,150 214,174 146,174" fill="#e2e8f0"/>
           </svg>
@@ -396,7 +333,6 @@
           <h1 class="hero-heading">Avto Login</h1>
           <p class="hero-sub">Maktab tizimiga avtomatik kirish</p>
 
-          <!-- Birinchi marta himoya paroli o'rnatish -->
           <div id="setupPassBox" class="hidden">
             <div class="pill-input-box">
               <span>🔒</span>
@@ -412,25 +348,20 @@
             </button>
           </div>
 
-          <!-- Asosiy / Qulflangan kirish formasi -->
           <div id="unlockPassBox">
             <div class="pill-input-box">
               <span>👤</span>
               <input type="text" id="authUserInput" class="pill-input" value="admin" placeholder="admin" />
             </div>
-
             <div class="pill-input-box hidden" id="pinFieldWrap">
               <span>🔑</span>
               <input type="password" id="unlockPinInput" class="pill-input" placeholder="Himoya paroli" />
             </div>
-
             <div id="lockWarnText" class="app-sub" style="color: var(--red-ink); font-weight: 700; margin-bottom: 8px;"></div>
-
             <button class="btn-green-pill" id="unlockBtn" onclick="unlockApp()">
               <span>➔</span>
               <span>Kirish</span>
             </button>
-
             <div style="margin-top: 8px; text-align: center;" id="resetPinWrap" class="hidden">
               <button class="eye-btn" onclick="resetPinPrompt()">Parolni unutdim (bazani tiklash)</button>
             </div>
@@ -530,7 +461,7 @@
       <div class="card">
         <div class="row" style="margin-bottom: 10px;">
           <button class="btn btn-emaktab col" onclick="openAddAccount()">+ Akkaunt Qo'shish</button>
-          <button class="btn btn-soft-blue col" onclick="openImport()">⬇ Import (Excel/TXT/CSV)</button>
+          <button class="btn btn-soft-blue col" onclick="openImport()">⬇ Import (Oson)</button>
         </div>
         <div class="row" style="margin-bottom: 11px;">
           <button class="btn col" onclick="toggleAllPasswords()">👁 Parollar</button>
@@ -571,7 +502,7 @@
       <h3 id="modalSingleTitle" style="margin: 0 0 12px; font-size: 17px; font-weight: 800; color: var(--em-blue);">Akkaunt Qo'shish</h3>
       <input type="hidden" id="editId" />
       <label class="field-lbl">Sinf</label>
-      <input type="text" id="fClass" class="input" placeholder="Masalan: 11-b" />
+      <input type="text" id="fClass" class="input" placeholder="Masalan: 9-A" />
       <label class="field-lbl">Ism / Familiya</label>
       <input type="text" id="fName" class="input" placeholder="Masalan: Zevar" />
       <label class="field-lbl">Login</label>
@@ -585,22 +516,37 @@
     </div>
   </div>
 
-  <!-- MODAL: IMPORT -->
+  <!-- MODAL: OSON IMPORT (BIR XIL PAROL + HAR QANDAY FAYL) -->
   <div class="modal-bg" id="modalImport">
     <div class="modal-card">
-      <h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 800; color: var(--em-blue);">Fayl va Matndan Import</h3>
-      <p class="app-sub" style="margin-bottom: 10px;">Excel (.xlsx, .xls), .csv, .txt, .tsv, .json — 1200 tagacha</p>
+      <h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 800; color: var(--em-blue);">Oson Import (Bir xil parol)</h3>
+      <p class="app-sub" style="margin-bottom: 10px;">Faqat loginlar ro'yxati bo'lsa ham, umumiy parolni 1 marta yozing</p>
+
       <div class="guide-box">
-        Har qatorga bitta akkaunt:<br/>
-        • <code>11-b, Zevar, zevar.login, Parol123</code><br/>
-        • <code>zevar.login:Parol123</code> yoki <code>zevar.login Parol123</code>
+        Har qatorga bitta login yozing (yoki <code>Ism, login</code>):<br/>
+        • <code>ali.valiyev</code><br/>
+        • <code>zevar.maxmudova</code><br/>
+        • Yoki <code>11-b, Zevar, zevar.login, Parol123</code>
       </div>
-      <label class="field-lbl">Standart sinf</label>
-      <input type="text" id="impClass" class="input" value="11-b" />
-      <label class="field-lbl">Fayl tanlash (.xlsx, .xls, .csv, .txt, .tsv, .json)</label>
-      <input type="file" id="impFile" class="input" accept=".xlsx,.xls,.csv,.txt,.tsv,.json" onchange="readAnyFile(event)" />
-      <label class="field-lbl">Yoki ro'yxatni joylashtiring</label>
-      <textarea id="impText" class="textarea" placeholder="11-b, Zevar, zevar.maxmudova, Maktab27"></textarea>
+
+      <div class="row">
+        <div class="col">
+          <label class="field-lbl">Standart sinf</label>
+          <input type="text" id="impClass" class="input" value="9-A" />
+        </div>
+        <div class="col">
+          <label class="field-lbl">Umumiy parol (bir xil)</label>
+          <input type="text" id="impSharedPass" class="input" placeholder="Masalan: Maktab27" />
+        </div>
+      </div>
+
+      <label class="field-lbl">Fayl tanlash (Excel, TXT, CSV, JSON)</label>
+      <input type="file" id="impFile" class="input" accept="*/*" onchange="readAnyFile(event)" />
+      <div id="fileStatusNote" class="app-sub" style="margin: -6px 0 10px; color: var(--em-blue); font-weight: 700;"></div>
+
+      <label class="field-lbl">Yoki loginlar ro'yxatini shu yerga qo'ying</label>
+      <textarea id="impText" class="textarea" placeholder="ali.valiyev&#10;zevar.maxmudova&#10;gulmira_mallayeva"></textarea>
+
       <div class="row">
         <button class="btn col" onclick="closeModal('modalImport')">Yopish</button>
         <button class="btn btn-emaktab col" onclick="doImport()">Import Qilish</button>
@@ -915,6 +861,7 @@
     function openImport() {
       document.getElementById('impText').value = '';
       document.getElementById('impFile').value = '';
+      document.getElementById('fileStatusNote').textContent = '';
       openModal('modalImport');
     }
 
@@ -922,10 +869,11 @@
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const nameLower = (file.name || '').toLowerCase();
+      document.getElementById('fileStatusNote').textContent = `Tanlandi: ${file.name}`;
 
       if (nameLower.endsWith('.xlsx') || nameLower.endsWith('.xls')) {
         if (typeof XLSX === 'undefined') {
-          alert("Excel o'quvchi yuklanmadi. CSV yoki TXT ko'rinishida yuklang.");
+          alert("Excel o'quvchi yuklanmadi. Faylni .txt yoki .csv qilib saqlang yoki matnini nusxalab qo'ying.");
           return;
         }
         const reader = new FileReader();
@@ -939,7 +887,7 @@
               .map(r => r.map(c => String(c || '').trim()).filter(Boolean).join(', '))
               .filter(Boolean).join('\n');
           } catch (err) {
-            alert("Excel faylni o'qishda xatolik.");
+            alert("Excel faylni o'qishda xatolik. .txt yoki .csv formatida ham yuborishingiz mumkin.");
           }
         };
         reader.readAsArrayBuffer(file);
@@ -954,8 +902,14 @@
             const parsed = JSON.parse(content);
             if (Array.isArray(parsed)) {
               document.getElementById('impText').value = parsed
-                .map(obj => `${obj.className || obj.sinf || ''}, ${obj.name || obj.ism || ''}, ${obj.login || ''}, ${obj.password || obj.parol || ''}`)
-                .join('\n');
+                .map(obj => {
+                  const l = obj.login || obj.username || obj.user || '';
+                  const p = obj.password || obj.parol || obj.pass || '';
+                  const n = obj.name || obj.ism || l;
+                  const c = obj.className || obj.sinf || '';
+                  return p ? `${c}, ${n}, ${l}, ${p}` : l;
+                })
+                .filter(Boolean).join('\n');
               return;
             }
           } catch (err) {}
@@ -965,51 +919,80 @@
       reader.readAsText(file, 'utf-8');
     }
 
-    function parseRow(line, defClass) {
+    function parseRow(line, defClass, sharedPass) {
       const s = line.trim();
       if (!s) return null;
       const lower = s.toLowerCase();
-      if (lower.startsWith('sinf,') || lower === 'login,parol' || lower.startsWith('login;parol')) return null;
+      if (lower.startsWith('sinf,') || lower === 'login,parol' || lower.startsWith('login;parol') || lower === 'login') return null;
 
       if (s.includes(':')) {
         const pos = s.indexOf(':');
-        return {
-          className: defClass, name: s.slice(0, pos).trim(),
-          login: s.slice(0, pos).trim(), password: s.slice(pos + 1).trim()
-        };
+        const l = s.slice(0, pos).trim();
+        const p = s.slice(pos + 1).trim() || sharedPass;
+        if (!l || !p) return null;
+        return { className: defClass, name: l, login: l, password: p };
       }
 
       const delim = s.includes('|') ? '|' : s.includes(',') ? ',' : s.includes(';') ? ';' : s.includes('\t') ? '\t' : null;
-      const p = (delim ? s.split(delim) : s.split(/\s+/)).map(x => x.trim()).filter(Boolean);
-      if (p.length < 2) return null;
-      if (p.length >= 4) return { className: p[0], name: p[1], login: p[2], password: p[3] };
-      if (p.length === 3) return { className: defClass, name: p[0], login: p[1], password: p[2] };
-      return { className: defClass, name: p[0], login: p[0], password: p[1] };
+      const parts = (delim ? s.split(delim) : s.split(/\s+/)).map(x => x.trim()).filter(Boolean);
+      if (!parts.length) return null;
+
+      // Agar faqat 1 ta so'z (login) bo'lsa -> umumiy parol ishlatiladi
+      if (parts.length === 1) {
+        if (!sharedPass) return null;
+        return { className: defClass, name: parts[0], login: parts[0], password: sharedPass };
+      }
+
+      // Agar 2 ta bo'lsa: ikkinchisi parolga o'xshasa -> login + parol, aks holda -> ism + login (umumiy parol bilan)
+      if (parts.length === 2) {
+        if (sharedPass && !parts[1].includes('Maktab') && parts[1].includes('.')) {
+          return { className: defClass, name: parts[0], login: parts[1], password: sharedPass };
+        }
+        return { className: defClass, name: parts[0], login: parts[0], password: parts[1] || sharedPass };
+      }
+
+      if (parts.length === 3) {
+        return { className: defClass, name: parts[0], login: parts[1], password: parts[2] || sharedPass };
+      }
+
+      return {
+        className: parts[0] || defClass,
+        name: parts[1] || parts[2],
+        login: parts[2],
+        password: parts[3] || sharedPass
+      };
     }
 
     function doImport() {
       const raw = document.getElementById('impText').value || '';
       const defClass = document.getElementById('impClass').value.trim() || "Sinf yo'q";
+      const sharedPass = (document.getElementById('impSharedPass').value || '').trim();
       const left = LIMIT_MAX - items.length;
       if (left <= 0) return alert(`Limit (${LIMIT_MAX}) to'lgan!`);
 
       let added = 0;
       for (const line of raw.split(/\r?\n/)) {
         if (added >= left) break;
-        const parsed = parseRow(line, defClass);
+        const parsed = parseRow(line, defClass, sharedPass);
         if (parsed && parsed.login && parsed.password) {
           items.push({
             id: 'imp_' + Date.now() + '_' + added + '_' + Math.random().toString(36).slice(2, 5),
-            ...parsed, status: 'TAYYOR', note: 'Import qilindi'
+            ...parsed,
+            status: 'TAYYOR',
+            note: 'Import qilindi'
           });
           added++;
         }
       }
-      if (!added) return alert("Mos login/parol qatorlari topilmadi.");
+
+      if (!added) {
+        return alert("Akkaunt qo'shilmadi. Agar ro'yxatda faqat loginlar bo'lsa, «Umumiy parol» maydonini to'ldiring!");
+      }
+
       persistData();
       renderList();
       closeModal('modalImport');
-      addLog(`${added} ta akkaunt import qilindi.`);
+      addLog(`${added} ta akkaunt import qilindi (sinf: ${defClass}).`);
     }
 
     function removeItem(id) {
