@@ -4,27 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>eMaktab AutoLogin</title>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg: #eef2f8;
+      --em-blue: #0052cc;
+      --em-blue-2: #1677ff;
+      --em-blue-soft: #e8f1ff;
+      --em-blue-border: #bfd8ff;
+      --bg: #eef4fc;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --navy: #081329;
-      --navy-2: #162647;
+      --surface-soft: #f6f9fe;
+      --ink: #0f2137;
+      --muted: #5c708a;
+      --line: #dce6f2;
       --green-bg: #dcfce7;
       --green-ink: #15803d;
       --red-bg: #fee2e2;
       --red-ink: #dc2626;
-      --blue-bg: #e0ecff;
-      --blue-ink: #1d4ed8;
       --radius-xl: 20px;
       --radius-lg: 16px;
       --radius-md: 12px;
-      --shadow-sm: 0 2px 10px rgba(8, 19, 41, 0.04);
-      --shadow-md: 0 8px 24px rgba(8, 19, 41, 0.08);
+      --shadow-sm: 0 3px 12px rgba(0, 82, 204, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 33, 55, 0.12);
     }
 
     * {
@@ -35,155 +36,452 @@
 
     body {
       margin: 0;
-      background: linear-gradient(180deg, #e9eff8 0%, #f4f7fb 45%, #eef2f8 100%);
+      background: linear-gradient(180deg, #e3eefc 0%, #f3f7fc 50%, #eaf1fa 100%);
       color: var(--ink);
       padding: 14px 12px 36px;
       min-height: 100vh;
     }
 
-    .app { max-width: 540px; margin: 0 auto; }
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+    }
 
     .card {
       background: var(--surface);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       padding: 15px;
       margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
     }
 
-    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-
-    .logo-shield {
-      width: 42px; height: 42px; border-radius: 13px;
-      background: linear-gradient(145deg, var(--navy), var(--navy-2));
-      color: #fff; display: flex; align-items: center; justify-content: center;
-      font-size: 19px; font-weight: 800; box-shadow: 0 6px 14px rgba(8, 19, 41, 0.22); flex-shrink: 0;
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
-    .app-title { margin: 0; font-size: 17.5px; font-weight: 800; letter-spacing: -0.3px; }
-    .app-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); line-height: 1.35; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--em-blue), var(--em-blue-2));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(0, 82, 204, 0.25);
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--em-blue);
+      letter-spacing: -0.2px;
+    }
+
+    .app-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
 
     .btn {
-      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-      padding: 10px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: linear-gradient(145deg, var(--navy), var(--navy-2));
-      color: #fff; border-color: var(--navy); box-shadow: 0 4px 12px rgba(8, 19, 41, 0.18);
-    }
-    .btn-soft-blue { background: var(--blue-bg); color: var(--blue-ink); border-color: #c7ddff; }
-    .btn-soft-red { background: var(--red-bg); color: var(--red-ink); border-color: #fecaca; }
 
-    .row { display: flex; gap: 10px; }
-    .col { flex: 1; }
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-emaktab {
+      background: linear-gradient(135deg, var(--em-blue), var(--em-blue-2));
+      color: #ffffff;
+      border-color: var(--em-blue);
+      box-shadow: 0 4px 12px rgba(0, 82, 204, 0.22);
+    }
+
+    .btn-soft-blue {
+      background: var(--em-blue-soft);
+      color: var(--em-blue);
+      border-color: var(--em-blue-border);
+    }
+
+    .btn-soft-red {
+      background: var(--red-bg);
+      color: var(--red-ink);
+      border-color: #fecaca;
+    }
+
+    .row {
+      display: flex;
+      gap: 9px;
+    }
+
+    .col {
+      flex: 1;
+    }
 
     .meta-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-      margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #edf2f8;
     }
-    .meta-box { background: var(--surface-soft); border: 1px solid #eef2f7; border-radius: var(--radius-md); padding: 9px 11px; }
-    .meta-label { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .meta-val { font-size: 13.5px; font-weight: 800; margin-top: 3px; }
 
-    .badge { padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; display: inline-block; }
-    .badge-green { background: var(--green-bg); color: var(--green-ink); }
-    .badge-red { background: var(--red-bg); color: var(--red-ink); }
-    .badge-neutral { background: #f1f5f9; color: #334155; }
+    .meta-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 3px;
+    }
+
+    .badge {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-block;
+    }
+
+    .badge-green {
+      background: var(--green-bg);
+      color: var(--green-ink);
+    }
+
+    .badge-red {
+      background: var(--red-bg);
+      color: var(--red-ink);
+    }
+
+    .badge-blue {
+      background: var(--em-blue-soft);
+      color: var(--em-blue);
+    }
 
     .tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: #e2e8f2; padding: 4px; border-radius: 15px; margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #dce7f7;
+      padding: 4px;
+      border-radius: 15px;
+      margin-bottom: 12px;
     }
-    .tab {
-      border: none; background: transparent; padding: 11px 10px; border-radius: 11px;
-      font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
-    }
-    .tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 3px 10px rgba(8, 19, 41, 0.08); }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .chip {
-      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-      padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    .tab {
+      border: none;
+      background: transparent;
+      padding: 11px 10px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
     }
-    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .tab.active {
+      background: var(--surface);
+      color: var(--em-blue);
+      box-shadow: 0 3px 10px rgba(0, 82, 204, 0.1);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--em-blue);
+      color: #ffffff;
+      border-color: var(--em-blue);
+    }
 
     .banner {
-      margin-top: 11px; background: var(--blue-bg); color: var(--blue-ink);
-      border: 1px solid #cfe0ff; border-radius: var(--radius-md); padding: 10px 12px;
-      font-size: 12px; font-weight: 700; text-align: center;
+      margin-top: 11px;
+      background: var(--em-blue-soft);
+      color: var(--em-blue);
+      border: 1px solid var(--em-blue-border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
     }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
-    .stat-item { background: var(--surface-soft); border: 1px solid #edf2f7; border-radius: var(--radius-md); padding: 10px 4px; }
-    .stat-num { font-size: 20px; font-weight: 800; line-height: 1.15; }
-    .stat-name { font-size: 11.5px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .stat-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 10px 4px;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .stat-name {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
 
     .report-box {
-      background: var(--surface-soft); border: 1px solid var(--line); border-radius: var(--radius-md);
-      padding: 12px; min-height: 130px; max-height: 260px; overflow-y: auto;
-      font-size: 12.5px; color: var(--ink); white-space: pre-line; line-height: 1.5;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-height: 130px;
+      max-height: 260px;
+      overflow-y: auto;
+      font-size: 12.5px;
+      color: var(--ink);
+      white-space: pre-line;
+      line-height: 1.5;
     }
 
-    .field-lbl { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
-    .input, .textarea {
-      width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1;
-      border-radius: var(--radius-md); font-size: 13.5px; background: var(--surface);
-      color: var(--ink); margin-bottom: 11px; outline: none;
+    .field-lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
     }
-    .textarea { min-height: 125px; resize: vertical; font-family: monospace; font-size: 12.5px; }
+
+    .input, .textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #c7d7ec;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      background: var(--surface);
+      color: var(--ink);
+      margin-bottom: 11px;
+      outline: none;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--em-blue);
+      box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.12);
+    }
+
+    .textarea {
+      min-height: 120px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
 
     .acc-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
-      padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
     }
-    .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .cred-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
-    .cred-pill { background: var(--surface-soft); border: 1px solid #edf2f7; border-radius: 10px; padding: 8px 10px; }
-    .cred-k { font-size: 10px; font-weight: 800; color: var(--muted); }
-    .cred-v { font-size: 13px; font-weight: 700; margin-top: 2px; word-break: break-all; }
-    .acc-note { border-radius: 9px; padding: 7px 10px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+
+    .acc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cred-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .cred-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .cred-k {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .cred-v {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .acc-note {
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
     .note-ok { background: #ecfdf5; color: #047857; }
     .note-err { background: #fef2f2; color: #b91c1c; }
-    .note-wait { background: #f1f5f9; color: #475569; }
+    .note-wait { background: var(--em-blue-soft); color: var(--em-blue); }
+
+    .auth-screen {
+      max-width: 420px;
+      margin: 48px auto 0;
+    }
 
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(8, 19, 41, 0.56);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 1000;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 33, 55, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
     }
-    .modal-bg.open { display: flex; }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
     .modal-card {
-      width: 100%; max-width: 480px; background: var(--surface); border-radius: var(--radius-xl);
-      padding: 18px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-md);
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
     }
+
     .guide-box {
-      background: var(--surface-soft); border: 1px dashed #cbd5e1; border-radius: var(--radius-md);
-      padding: 10px 12px; font-size: 11.5px; color: #475569; margin-bottom: 11px; line-height: 1.5;
+      background: var(--surface-soft);
+      border: 1px dashed var(--em-blue-border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 11px;
+      line-height: 1.5;
     }
-    .hidden { display: none; }
+
+    .hidden {
+      display: none;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
+  <!-- DASTURGA KIRISH EKRANI (CHIQISH BOSILGANDA KO'RINADI) -->
+  <div class="auth-screen hidden" id="authScreen">
+    <div class="card" style="padding: 20px;">
+      <div class="brand" style="margin-bottom: 14px;">
+        <div class="logo-badge">eM</div>
+        <div>
+          <h1 class="app-title">eMaktab AutoLogin</h1>
+          <p class="app-sub">Dastur sessiyasiga kirish</p>
+        </div>
+      </div>
+
+      <label class="field-lbl">Mijoz / Foydalanuvchi nomi</label>
+      <input type="text" id="authUserInput" class="input" value="sinov" placeholder="Masalan: sinov" />
+
+      <label class="field-lbl">Kirish kodi / Parol (ixtiyoriy)</label>
+      <input type="password" id="authPassInput" class="input" placeholder="Istalgan kod yoki bo'sh qoldiring" />
+
+      <button class="btn btn-emaktab" style="width: 100%;" onclick="loginToApp()">
+        ▶ Dasturga Kirish
+      </button>
+    </div>
+  </div>
+
+  <!-- ASOSIY DASTUR -->
+  <div class="app" id="mainApp">
+    <!-- HEADER -->
     <div class="card">
       <div class="flex-between">
         <div class="brand">
-          <div class="logo-shield">✓</div>
+          <div class="logo-badge">eM</div>
           <div>
             <h1 class="app-title">eMaktab AutoLogin</h1>
             <p class="app-sub">Avtomatlashtirilgan faollik tizimi</p>
           </div>
         </div>
-        <button class="btn" onclick="addLog('Tizim tayyor.')">Chiqish</button>
+        <button class="btn btn-soft-red" onclick="logoutFromApp()">⏏ Chiqish</button>
       </div>
     </div>
 
+    <!-- CLIENT STATUS -->
     <div class="card">
       <div class="flex-between">
-        <strong style="font-size: 15px;">Mijoz: sinov</strong>
+        <strong style="font-size: 15px;" id="clientLabel">Mijoz: sinov</strong>
         <span class="badge badge-green">FAOL</span>
       </div>
       <div class="meta-grid">
@@ -198,14 +496,16 @@
       </div>
     </div>
 
+    <!-- TABS -->
     <div class="tabs">
       <button class="tab active" id="tabLogin" onclick="setTab('login')">Avtomatik Kirish</button>
       <button class="tab" id="tabBase" onclick="setTab('base')">Akkauntlar Bazasi</button>
     </div>
 
+    <!-- TAB 1: AVTOMATIK KIRISH -->
     <div id="sectionLogin">
       <div class="card">
-        <strong style="font-size: 14.5px;">Kutish oralig'i va tezlik</strong>
+        <strong style="font-size: 14.5px;">Parallel oqimlar va tezlik</strong>
         <p class="app-sub">Har bir akkaunt orasidagi pauza tezligi</p>
         <div class="chips" id="speedChips">
           <button class="chip" onclick="pickSpeed(this, '1x')">1x</button>
@@ -222,14 +522,14 @@
             <strong style="font-size: 14.5px;">Ishlatiladigan sinflar</strong>
             <p class="app-sub">Faqat tanlangan sinflar login jarayonini bajaradi</p>
           </div>
-          <button class="btn" onclick="openClassModal()">Sinflarni tanlash</button>
+          <button class="btn btn-soft-blue" onclick="openClassModal()">Sinflarni tanlash</button>
         </div>
         <div class="banner" id="classBanner">Barcha sinflar tanlangan</div>
       </div>
 
       <div class="card">
         <div class="row">
-          <button class="btn btn-primary col" onclick="startProcess()">▶ Jarayonni Boshlash</button>
+          <button class="btn btn-emaktab col" onclick="startProcess()">▶ Jarayonni Boshlash</button>
           <button class="btn btn-soft-red col" onclick="stopProcess()">■ To'xtatish</button>
         </div>
       </div>
@@ -244,29 +544,36 @@
       </div>
 
       <div class="card">
-        <div class="app-sub" style="font-weight: 800; color: var(--ink); margin-bottom: 8px;">▤ EMAKTAB TIZIM HISOBOTI</div>
+        <div class="app-sub" style="font-weight: 800; color: var(--em-blue); margin-bottom: 8px;">▤ EMAKTAB TIZIM HISOBOTI</div>
         <div class="report-box" id="reportBox">Tizim tayyor. Jarayonni boshlash tugmasini bosing...</div>
       </div>
     </div>
 
+    <!-- TAB 2: AKKAUNTLAR BAZASI -->
     <div id="sectionBase" class="hidden">
       <div class="card">
         <div class="row" style="margin-bottom: 10px;">
-          <button class="btn btn-primary col" onclick="openAddAccount()">+ Akkaunt Qo'shish</button>
-          <button class="btn btn-soft-blue col" onclick="openImport()">⬇ Import (1200)</button>
+          <button class="btn btn-emaktab col" onclick="openAddAccount()">+ Akkaunt Qo'shish</button>
+          <button class="btn btn-soft-blue col" onclick="openImport()">⬇ Import (Excel/TXT/CSV)</button>
         </div>
         <div class="row" style="margin-bottom: 11px;">
           <button class="btn col" onclick="renderList()">↻ Yangilash</button>
           <button class="btn btn-soft-red col" onclick="wipeAccounts()">🗑 Tozalash</button>
         </div>
 
-        <input type="text" id="searchBox" class="input" placeholder="Sinf, ism yoki login bo'yicha qidirish..." oninput="renderList()" />
+        <input
+          type="text"
+          id="searchBox"
+          class="input"
+          placeholder="Sinf, ism yoki login bo'yicha qidirish..."
+          oninput="renderList()"
+        />
 
         <strong style="font-size: 14px;">Sinflar bo'limi</strong>
         <p class="app-sub">Sinf bo'yicha saralash va amallarni bajarish</p>
         <div class="chips" id="filterChips"></div>
 
-        <button class="btn btn-primary" style="width: 100%; margin-top: 12px;" onclick="downloadCsv()">
+        <button class="btn btn-emaktab" style="width: 100%; margin-top: 12px;" onclick="downloadCsv()">
           Barcha sinflarni CSV / Excelga yuklash
         </button>
       </div>
@@ -282,10 +589,10 @@
     </div>
   </div>
 
-  <!-- MODAL: SINGLE -->
+  <!-- MODAL: ALOHIDA AKKAUNT -->
   <div class="modal-bg" id="modalSingle">
     <div class="modal-card">
-      <h3 id="modalSingleTitle" style="margin: 0 0 12px; font-size: 17px; font-weight: 800;">Akkaunt Qo'shish</h3>
+      <h3 id="modalSingleTitle" style="margin: 0 0 12px; font-size: 17px; font-weight: 800; color: var(--em-blue);">Akkaunt Qo'shish</h3>
       <input type="hidden" id="editId" />
       <label class="field-lbl">Sinf</label>
       <input type="text" id="fClass" class="input" placeholder="Masalan: 11-b" />
@@ -297,49 +604,54 @@
       <input type="text" id="fPass" class="input" placeholder="Masalan: Maktab27" />
       <div class="row">
         <button class="btn col" onclick="closeModal('modalSingle')">Bekor qilish</button>
-        <button class="btn btn-primary col" onclick="saveAccount()">Saqlash</button>
+        <button class="btn btn-emaktab col" onclick="saveAccount()">Saqlash</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: IMPORT -->
+  <!-- MODAL: IMPORT (EXCEL, TXT, CSV, TSV, JSON) -->
   <div class="modal-bg" id="modalImport">
     <div class="modal-card">
-      <h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 800;">Akkauntlarni Import Qilish</h3>
-      <p class="app-sub" style="margin-bottom: 10px;">1200 tagacha login va parolni tez qo'shing</p>
+      <h3 style="margin: 0 0 6px; font-size: 17px; font-weight: 800; color: var(--em-blue);">Fayl va Matndan Import</h3>
+      <p class="app-sub" style="margin-bottom: 10px;">Excel (.xlsx, .xls), .csv, .txt, .tsv, .json — 1200 tagacha</p>
       <div class="guide-box">
-        Har qatorga bitta akkaunt kiriting:<br/>
+        Qo'llab-quvvatlanadigan formatlar:<br/>
+        • Excel jadval (<code>Sinf | Ism | Login | Parol</code> yoki <code>Login | Parol</code>)<br/>
         • <code>11-b, Zevar, zevar.login, Parol123</code><br/>
         • <code>zevar.login:Parol123</code> yoki <code>zevar.login Parol123</code>
       </div>
       <label class="field-lbl">Standart sinf</label>
       <input type="text" id="impClass" class="input" value="11-b" />
-      <label class="field-lbl">.CSV yoki .TXT fayl tanlash</label>
-      <input type="file" id="impFile" class="input" accept=".csv,.txt" onchange="readFile(event)" />
-      <label class="field-lbl">Ro'yxatni joylashtiring</label>
-      <textarea id="impText" class="textarea" placeholder="11-b, Zevar, zevar.maxmudova, Maktab27"></textarea>
+
+      <label class="field-lbl">Fayl tanlash (.xlsx, .xls, .csv, .txt, .tsv, .json)</label>
+      <input type="file" id="impFile" class="input" accept=".xlsx,.xls,.csv,.txt,.tsv,.json" onchange="readAnyFile(event)" />
+
+      <label class="field-lbl">Yoki ma'lumotlarni shu yerga qo'ying</label>
+      <textarea id="impText" class="textarea" placeholder="11-b, Zevar, zevar.maxmudova, Maktab27&#10;11-b, Gulmira, gulmira_mallayeva, Maktab27"></textarea>
+
       <div class="row">
         <button class="btn col" onclick="closeModal('modalImport')">Yopish</button>
-        <button class="btn btn-primary col" onclick="doImport()">Import Qilish</button>
+        <button class="btn btn-emaktab col" onclick="doImport()">Import Qilish</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: CLASSES -->
+  <!-- MODAL: SINFLAR -->
   <div class="modal-bg" id="modalClasses">
     <div class="modal-card">
-      <h3 style="margin: 0 0 10px; font-size: 17px; font-weight: 800;">Ishlatiladigan sinflar</h3>
+      <h3 style="margin: 0 0 10px; font-size: 17px; font-weight: 800; color: var(--em-blue);">Ishlatiladigan sinflar</h3>
       <div id="classChecks" style="margin-bottom: 12px;"></div>
       <div class="row">
         <button class="btn col" onclick="closeModal('modalClasses')">Yopish</button>
-        <button class="btn btn-primary col" onclick="saveClassSelection()">Qo'llash</button>
+        <button class="btn btn-emaktab col" onclick="saveClassSelection()">Qo'llash</button>
       </div>
     </div>
   </div>
 
   <script>
     const LIMIT_MAX = 1200;
-    const KEY_DATA = 'emaktab_autologin_real_v1';
+    const KEY_DATA = 'emaktab_autologin_final_v1';
+    const KEY_SESSION = 'emaktab_autologin_session_v1';
 
     let items = [];
     let filterClass = 'ALL';
@@ -352,6 +664,31 @@
     let okCount = 0;
     let errCount = 0;
     let activeAccount = null;
+
+    function checkSession() {
+      const sess = localStorage.getItem(KEY_SESSION);
+      const loggedIn = sess !== 'logged_out';
+      document.getElementById('authScreen').classList.toggle('hidden', loggedIn);
+      document.getElementById('mainApp').classList.toggle('hidden', !loggedIn);
+      const user = localStorage.getItem('emaktab_autologin_client_user') || 'sinov';
+      document.getElementById('clientLabel').textContent = `Mijoz: ${user}`;
+      document.getElementById('authUserInput').value = user;
+    }
+
+    function loginToApp() {
+      stopProcess();
+      const user = (document.getElementById('authUserInput').value || '').trim() || 'sinov';
+      localStorage.setItem('emaktab_autologin_client_user', user);
+      localStorage.setItem(KEY_SESSION, 'logged_in');
+      checkSession();
+      addLog(`Tizimga kirildi (${user}).`);
+    }
+
+    function logoutFromApp() {
+      stopProcess();
+      localStorage.setItem(KEY_SESSION, 'logged_out');
+      checkSession();
+    }
 
     function initData() {
       try {
@@ -462,22 +799,71 @@
       openModal('modalImport');
     }
 
-    function readFile(e) {
+    function readAnyFile(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const r = new FileReader();
-      r.onload = ev => { document.getElementById('impText').value = ev.target.result || ''; };
-      r.readAsText(file, 'utf-8');
+      const nameLower = (file.name || '').toLowerCase();
+
+      if (nameLower.endsWith('.xlsx') || nameLower.endsWith('.xls')) {
+        if (typeof XLSX === 'undefined') {
+          alert("Excel o'quvchi yuklanmadi. Faylni CSV yoki TXT ko'rinishida saqlab yuklang.");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          try {
+            const data = new Uint8Array(ev.target.result);
+            const wb = XLSX.read(data, { type: 'array' });
+            const firstSheet = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+            const textLines = rows
+              .map(r => r.map(c => String(c || '').trim()).filter(Boolean).join(', '))
+              .filter(Boolean);
+            document.getElementById('impText').value = textLines.join('\n');
+          } catch (err) {
+            alert("Excel faylni o'qishda xatolik yuz berdi.");
+          }
+        };
+        reader.readAsArrayBuffer(file);
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const content = String(ev.target.result || '');
+        if (nameLower.endsWith('.json')) {
+          try {
+            const parsed = JSON.parse(content);
+            if (Array.isArray(parsed)) {
+              document.getElementById('impText').value = parsed
+                .map(obj => `${obj.className || obj.sinf || ''}, ${obj.name || obj.ism || ''}, ${obj.login || ''}, ${obj.password || obj.parol || ''}`)
+                .join('\n');
+              return;
+            }
+          } catch (err) {}
+        }
+        document.getElementById('impText').value = content;
+      };
+      reader.readAsText(file, 'utf-8');
     }
 
     function parseRow(line, defClass) {
       const s = line.trim();
       if (!s) return null;
+      const lower = s.toLowerCase();
+      if (lower.startsWith('sinf,') || lower === 'login,parol' || lower.startsWith('login;parol')) return null;
+
       if (s.includes(':')) {
         const pos = s.indexOf(':');
-        return { className: defClass, name: s.slice(0, pos).trim(), login: s.slice(0, pos).trim(), password: s.slice(pos + 1).trim() };
+        return {
+          className: defClass,
+          name: s.slice(0, pos).trim(),
+          login: s.slice(0, pos).trim(),
+          password: s.slice(pos + 1).trim()
+        };
       }
-      const delim = s.includes('|') ? '|' : s.includes(',') ? ',' : s.includes(';') ? ';' : null;
+
+      const delim = s.includes('|') ? '|' : s.includes(',') ? ',' : s.includes(';') ? ';' : s.includes('\t') ? '\t' : null;
       const p = (delim ? s.split(delim) : s.split(/\s+/)).map(x => x.trim()).filter(Boolean);
       if (p.length < 2) return null;
       if (p.length >= 4) return { className: p[0], name: p[1], login: p[2], password: p[3] };
@@ -498,11 +884,14 @@
         if (parsed && parsed.login && parsed.password) {
           items.push({
             id: 'imp_' + Date.now() + '_' + added + '_' + Math.random().toString(36).slice(2, 5),
-            ...parsed, status: 'TAYYOR', note: 'Import qilindi'
+            ...parsed,
+            status: 'TAYYOR',
+            note: 'Import qilindi'
           });
           added++;
         }
       }
+
       if (!added) return alert("Mos login/parol qatorlari topilmadi.");
       persistData();
       renderList();
@@ -569,13 +958,13 @@
       }
 
       wrap.innerHTML = visible.map(x => {
-        const badgeCls = x.status === 'KIRILDI' ? 'badge-green' : (x.status === 'XATO' ? 'badge-red' : 'badge-neutral');
+        const badgeCls = x.status === 'KIRILDI' ? 'badge-green' : (x.status === 'XATO' ? 'badge-red' : 'badge-blue');
         const noteCls = x.status === 'KIRILDI' ? 'note-ok' : (x.status === 'XATO' ? 'note-err' : 'note-wait');
         return `
           <div class="acc-card">
             <div class="acc-top">
               <div>
-                <span class="badge badge-neutral">${escText(x.className)}</span>
+                <span class="badge badge-blue">${escText(x.className)}</span>
                 <strong style="margin-left: 6px; font-size: 14.5px;">${escText(x.name)}</strong>
               </div>
               <span class="badge ${badgeCls}">${escText(x.status)}</span>
@@ -586,7 +975,7 @@
             </div>
             <div class="acc-note ${noteCls}">${escText(x.note || 'Tayyor')}</div>
             <div class="row">
-              <button class="btn col" onclick="loginOne('${x.id}')">↻ Kirish</button>
+              <button class="btn btn-soft-blue col" onclick="loginOne('${x.id}')">↻ Kirish</button>
               <button class="btn col" onclick="openEditAccount('${x.id}')">✎ Tahrirlash</button>
               <button class="btn btn-soft-red col" onclick="removeItem('${x.id}')">🗑 O'chirish</button>
             </div>
@@ -635,8 +1024,8 @@
         window.AndroidBridge.loginEmaktab(acc.login, acc.password);
       } else {
         setTimeout(() => {
-          window.onNativeLoginResult(false, "Faqat Android APK ichida eMaktabga ulanadi");
-        }, 400);
+          window.onNativeLoginResult(false, "Android APK ko'prigi topilmadi");
+        }, 350);
       }
     }
 
@@ -664,9 +1053,8 @@
       document.getElementById('sLeft').textContent = Math.max(0, runQueue.length - (okCount + errCount));
 
       if (!isRunning) return;
-
-      const waitMap = { '1x': 1200, '2x': 800, '3x': 500, '5x': 300, '10x': 150 };
-      setTimeout(processNextInQueue, waitMap[speedVal] || 700);
+      const waitMap = { '1x': 1100, '2x': 750, '3x': 450, '5x': 250, '10x': 120 };
+      setTimeout(processNextInQueue, waitMap[speedVal] || 600);
     };
 
     function processNextInQueue() {
@@ -713,7 +1101,7 @@
       document.getElementById('sErr').textContent = 0;
       document.getElementById('sLeft').textContent = q.length;
 
-      addLog(`▶ eMaktabga haqiqiy kirish boshlandi (${q.length} ta akkaunt)...`);
+      addLog(`▶ Jarayon boshlandi (${q.length} ta akkaunt)...`);
       processNextInQueue();
     }
 
@@ -755,6 +1143,7 @@
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    checkSession();
     initData();
     renderList();
   </script>
