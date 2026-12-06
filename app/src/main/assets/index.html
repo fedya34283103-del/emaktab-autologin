@@ -2,82 +2,602 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>eMaktab AutoLogin</title>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg: #f3f5f8;
-      --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --dark-btn: #0b132b;
-      --green: #16a34a;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --dark: #0f172a;
       --green-bg: #dcfce7;
-      --green-ink: #15803d;
-      --red: #dc2626;
-      --red-bg: #fee2e2;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 10px;
+      --green-text: #15803d;
+      --red-text: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
+    .container { max-width: 520px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .shield {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: #081329; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: bold;
+    }
+    .title { font-size: 16px; font-weight: 700; margin: 0; }
+    .subtitle { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-dark { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .btn-danger { color: var(--red-text); border-color: #fecaca; background: #fff5f5; }
+    .row { display: flex; gap: 10px; }
+    .col { flex: 1; }
+    .badge {
+      background: var(--green-bg); color: var(--green-text);
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+    }
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #eef2f7; padding: 4px; border-radius: 12px; margin-bottom: 12px;
+    }
+    .tab {
+      border: none; background: transparent; padding: 10px; border-radius: 9px;
+      font-weight: 600; font-size: 13px; color: var(--muted); cursor: pointer;
+    }
+    .tab.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 12px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .info-box {
+      background: #eef4ff; color: #1d4ed8; font-size: 12px; font-weight: 600;
+      padding: 10px; border-radius: 9px; margin-top: 10px; text-align: center;
+    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+    .stat-num { font-size: 20px; font-weight: 700; }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .log-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; min-height: 90px; font-size: 13px; color: var(--muted);
+      white-space: pre-line;
+    }
+    .input {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 13px; margin-bottom: 10px; background: #fff;
+    }
+    .acc-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; background: #fff;
+    }
+    .acc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .cred-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .cred-box { background: #f3f4f6; padding: 8px; border-radius: 8px; font-size: 12px; }
+    .status-ok {
+      background: #ecfdf5; color: #047857; font-size: 12px; font-weight: 600;
+      padding: 7px 10px; border-radius: 8px; margin-bottom: 8px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="brand">
+          <div class="shield">✓</div>
+          <div>
+            <h1 class="title">eMaktab AutoLogin</h1>
+            <p class="subtitle">Avtomatlashtirilgan faollik tizimi</p>
+          </div>
+        </div>
+        <button class="btn" onclick="addLog('Chiqish tugmasi bosildi.')">Chiqish</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="header" style="margin-bottom: 10px;">
+        <strong>Mijoz: sinov</strong>
+        <span class="badge">FAOL</span>
+      </div>
+      <div class="row">
+        <div class="col">
+          <div class="subtitle">Haftalik limit</div>
+          <div style="font-weight: 700; margin-top: 2px;">Haftalik: 1 / 3 ta qoldi</div>
+        </div>
+        <div class="col">
+          <div class="subtitle">Akkauntlar bazasi</div>
+          <div style="font-weight: 700; margin-top: 2px;" id="accCountText">Akkauntlar: 8 / 1000 ta</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="tabLogin" onclick="switchTab('login')">Avtomatik Kirish</button>
+      <button class="tab" id="tabBase" onclick="switchTab('base')">Akkauntlar Bazasi</button>
+    </div>
+
+    <!-- AVTOMATIK KIRISH -->
+    <div id="viewLogin">
+      <div class="card">
+        <strong>Parallel oqimlar va tezlik</strong>
+        <div class="subtitle">Bir vaqtda ishlovchi parallel login oqimlari soni</div>
+        <div class="chips" id="speedChips">
+          <button class="chip" onclick="setSpeed(this, '1x')">1x</button>
+          <button class="chip active" onclick="setSpeed(this, '2x')">2x</button>
+          <button class="chip" onclick="setSpeed(this, '3x')">3x</button>
+          <button class="chip" onclick="setSpeed(this, '5x')">5x</button>
+          <button class="chip" onclick="setSpeed(this, '10x')">10x</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="header">
+          <div>
+            <strong>Ishlatiladigan sinflar</strong>
+            <div class="subtitle">Faqat tanlangan sinflar login jarayonini bajaradi</div>
+          </div>
+          <button class="btn" onclick="addLog('Sinflar tanlash oynasi ochildi.')">Sinflarni tanlash</button>
+        </div>
+        <div class="info-box">Barcha sinflar tanlangan (3 ta sinf, 8 ta akkaunt)</div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <button class="btn btn-dark col" onclick="startProcess()">▶ Jarayonni Boshlash</button>
+          <button class="btn btn-danger col" onclick="stopProcess()">■ To'xtatish</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stats">
+          <div>
+            <div class="stat-num" id="stTotal">0</div>
+            <div class="stat-lbl">Jami</div>
+          </div>
+          <div>
+            <div class="stat-num" style="color:#16a34a;" id="stOk">0</div>
+            <div class="stat-lbl">Kirildi</div>
+          </div>
+          <div>
+            <div class="stat-num" style="color:#dc2626;" id="stErr">0</div>
+            <div class="stat-lbl">Xato</div>
+          </div>
+          <div>
+            <div class="stat-num" id="stLeft">0</div>
+            <div class="stat-lbl">Qoldi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="subtitle" style="font-weight:700; margin-bottom:8px;">▤ TIZIM HISOBOTI</div>
+        <div class="log-box" id="logBox">Tizim tayyor. Jarayonni boshlash tugmasini bosing...</div>
+      </div>
+    </div>
+
+    <!-- AKKAUNTLAR BAZASI -->
+    <div id="viewBase" class="hidden">
+      <div class="card">
+        <div class="row" style="margin-bottom: 10px;">
+          <button class="btn btn-dark col" onclick="addLog('Yangi akkaunt qo‘shish tanlandi.')">+ Akkaunt Qo'shish</button>
+          <button class="btn col" onclick="addLog('Akkauntlar ro‘yxati yangilandi.')">↻ Yangilash</button>
+        </div>
+        <input class="input" type="text" placeholder="Sinf, ism yoki login bo'yicha qidirish..." oninput="addLog('Qidiruv: ' + this.value)" />
+        <strong>Sinflar bo'limi</strong>
+        <div class="subtitle">Sinf bo'yicha saralash va amallarni bajarish</div>
+        <div class="chips">
+          <button class="chip active" onclick="setFilter(this, 'Barchasi (8)')">Barchasi (8)</button>
+          <button class="chip" onclick="setFilter(this, '11-b (3)')">11-b (3)</button>
+          <button class="chip" onclick="setFilter(this, '11b (4)')">11b (4)</button>
+          <button class="chip" onclick="setFilter(this, 'Sinf ko‘rsatilmagan')">Sinf ko'rsatilmagan</button>
+        </div>
+        <button class="btn btn-dark" style="width:100%; margin-top:10px;" onclick="addLog('Excel fayl tayyorlanmoqda...')">Barcha sinflarni Excelga yuklash</button>
+      </div>
+
+      <div class="acc-card">
+        <div class="acc-top">
+          <div><span class="badge" style="background:#f3f4f6;color:#374151;">Sinf yo'q</span> <strong>Zevar</strong></div>
+          <span class="badge">KIRILDI</span>
+        </div>
+        <div class="cred-row">
+          <div class="cred-box"><div class="subtitle">LOGIN</div><strong>zevar.maxmudova</strong></div>
+          <div class="cred-box"><div class="subtitle">PAROL</div><strong>Maktab27</strong></div>
+        </div>
+        <div class="status-ok">Kirildi (21:49)</div>
+        <div class="row">
+          <button class="btn col" onclick="addLog('Zevar akkaunti uchun kirish bajarildi.')">↻ Kirish</button>
+          <button class="btn col" onclick="addLog('Zevar ma’lumotlari tahrirlanmoqda.')">✎ Tahrirlash</button>
+          <button class="btn btn-danger col" onclick="addLog('O‘chirish tanlandi.')">🗑 O'chirish</button>
+        </div>
+      </div>
+
+      <div class="acc-card">
+        <div class="acc-top">
+          <div><span class="badge" style="background:#eef4ff;color:#1d4ed8;">11-b</span> <strong>gulmira_mallayeva</strong></div>
+          <span class="badge">KIRILDI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentSpeed = '2x';
+    let timer = null;
+
+    function switchTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabBase').classList.toggle('active', !isLogin);
+      document.getElementById('viewLogin').classList.toggle('hidden', !isLogin);
+      document.getElementById('viewBase').classList.toggle('hidden', isLogin);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--ink); min-height: 100vh; padding-bottom: 36px; }
-
-    #lockOverlay {
-      position: fixed; inset: 0; background: rgba(11, 19, 43, 0.92);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 300;
-    }
-    .lock-box {
-      background: var(--surface); width: 100%; max-width: 390px; border-radius: var(--radius-lg);
-      padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-    }
-    .lock-box h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-    .lock-box p { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
-
-    .topbar {
-      background: var(--surface); border-bottom: 1px solid var(--line);
-      padding: 12px 14px; position: sticky; top: 0; z-index: 40;
-    }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand-left { display: flex; align-items: center; gap: 10px; }
-    .shield-icon {
-      width: 34px; height: 34px; border-radius: 10px; background: var(--surface-subtle);
-      border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
-      font-size: 15px; font-weight: 700;
-    }
-    .brand-title { font-size: 16px; font-weight: 700; }
-    .brand-sub { font-size: 11px; color: var(--muted); }
-    .chiqish-btn {
-      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
-      border-radius: var(--radius-sm); padding: 8px 11px; font-size: 12px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    function setSpeed(el, speed) {
+      document.querySelectorAll('#speedChips .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      currentSpeed = speed;
+      addLog('Tezlik tanlandi: ' + speed);
     }
 
-    .wrap { max-width: 640px; margin: 12px auto 0; padding: 0 12px; display: flex; flex-direction: column; gap: 12px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 15px; }
+    function setFilter(el, name) {
+      el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      addLog('Filtr: ' + name);
+    }
 
-    .client-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .client-name { font-size: 15px; font-weight: 700; }
-    .status-faol { background: var(--green-bg); color: var(--green-ink); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-    .metrics-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .metric-label { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
-    .metric-val { font-size: 14px; font-weight: 700; }
+    function addLog(msg) {
+      const box = document.getElementById('logBox');
+      if (!box) return;
+      const time = new Date().toTimeString().slice(0, 8);
+      if (box.textContent.startsWith('Tizim tayyor')) box.textContent = '';
+      box.textContent = `[${time}] ${msg}\n` + box.textContent;
+    }
 
-    .seg-tabs { background: #eef1f5; padding: 4px; border-radius: var(--radius-md); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-    .seg-tab { border: none; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; padding: 10px; border-radius: var(--radius-sm); cursor: pointer; }
-    .seg-tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    function startProcess() {
+      stopProcess();
+      let total = 8, ok = 0, err = 0;
+      document.getElementById('stTotal').textContent = total;
+      document.getElementById('stOk').textContent = 0;
+      document.getElementById('stErr').textContent = 0;
+      document.getElementById('stLeft').textContent = total;
+      addLog(`Jarayon boshlandi (tezlik: ${currentSpeed})...`);
 
-    .sec-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
-    .sec-sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+      timer = setInterval(() => {
+        if (ok + err >= total) {
+          stopProcess();
+          addLog('Jarayon yakunlandi.');
+          return;
+        }
+        ok += 1;
+        document.getElementById('stOk').textContent = ok;
+        document.getElementById('stLeft').textContent = total - (ok + err);
+        addLog(`Akkaunt #${ok} muvaffaqiyatli kirdi.`);
+      }, 700);
+    }
 
-    .speed-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .speed-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: var(--radius-sm); padding: 10px 4px; font-size: 13px; font-weight: 700; }
-    .speed-btn.active { background: var(--dark-btn); color: #fff; border-color: var(--dark-btn); }
+    function stopProcess() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        addLog('Jarayon to‘xtatildi.');
+      }
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eMaktab AutoLogin</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --dark: #0f172a;
+      --green-bg: #dcfce7;
+      --green-text: #15803d;
+      --red-text: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
+    .container { max-width: 520px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .shield {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: #081329; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: bold;
+    }
+    .title { font-size: 16px; font-weight: 700; margin: 0; }
+    .subtitle { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-dark { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .btn-danger { color: var(--red-text); border-color: #fecaca; background: #fff5f5; }
+    .row { display: flex; gap: 10px; }
+    .col { flex: 1; }
+    .badge {
+      background: var(--green-bg); color: var(--green-text);
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+    }
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #eef2f7; padding: 4px; border-radius: 12px; margin-bottom: 12px;
+    }
+    .tab {
+      border: none; background: transparent; padding: 10px; border-radius: 9px;
+      font-weight: 600; font-size: 13px; color: var(--muted); cursor: pointer;
+    }
+    .tab.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 12px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .info-box {
+      background: #eef4ff; color: #1d4ed8; font-size: 12px; font-weight: 600;
+      padding: 10px; border-radius: 9px; margin-top: 10px; text-align: center;
+    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+    .stat-num { font-size: 20px; font-weight: 700; }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .log-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; min-height: 90px; font-size: 13px; color: var(--muted);
+      white-space: pre-line;
+    }
+    .input {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 13px; margin-bottom: 10px; background: #fff;
+    }
+    .acc-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; background: #fff;
+    }
+    .acc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .cred-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .cred-box { background: #f3f4f6; padding: 8px; border-radius: 8px; font-size: 12px; }
+    .status-ok {
+      background: #ecfdf5; color: #047857; font-size: 12px; font-weight: 600;
+      padding: 7px 10px; border-radius: 8px; margin-bottom: 8px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="brand">
+          <div class="shield">✓</div>
+          <div>
+            <h1 class="title">eMaktab AutoLogin</h1>
+            <p class="subtitle">Avtomatlashtirilgan faollik tizimi</p>
+          </div>
+        </div>
+        <button class="btn" onclick="addLog('Chiqish tugmasi bosildi.')">Chiqish</button>
+      </div>
+    </div>
 
-    .class-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .btn-outline-sm { background: var(--surface); border: 1px solid var(--line); color: var(--ink); border-radius: var(--radius-sm); padding: 8px 11px; font-size: 
+    <div class="card">
+      <div class="header" style="margin-bottom: 10px;">
+        <strong>Mijoz: sinov</strong>
+        <span class="badge">FAOL</span>
+      </div>
+      <div class="row">
+        <div class="col">
+          <div class="subtitle">Haftalik limit</div>
+          <div style="font-weight: 700; margin-top: 2px;">Haftalik: 1 / 3 ta qoldi</div>
+        </div>
+        <div class="col">
+          <div class="subtitle">Akkauntlar bazasi</div>
+          <div style="font-weight: 700; margin-top: 2px;" id="accCountText">Akkauntlar: 8 / 1000 ta</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="tabLogin" onclick="switchTab('login')">Avtomatik Kirish</button>
+      <button class="tab" id="tabBase" onclick="switchTab('base')">Akkauntlar Bazasi</button>
+    </div>
+
+    <!-- AVTOMATIK KIRISH -->
+    <div id="viewLogin">
+      <div class="card">
+        <strong>Parallel oqimlar va tezlik</strong>
+        <div class="subtitle">Bir vaqtda ishlovchi parallel login oqimlari soni</div>
+        <div class="chips" id="speedChips">
+          <button class="chip" onclick="setSpeed(this, '1x')">1x</button>
+          <button class="chip active" onclick="setSpeed(this, '2x')">2x</button>
+          <button class="chip" onclick="setSpeed(this, '3x')">3x</button>
+          <button class="chip" onclick="setSpeed(this, '5x')">5x</button>
+          <button class="chip" onclick="setSpeed(this, '10x')">10x</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="header">
+          <div>
+            <strong>Ishlatiladigan sinflar</strong>
+            <div class="subtitle">Faqat tanlangan sinflar login jarayonini bajaradi</div>
+          </div>
+          <button class="btn" onclick="addLog('Sinflar tanlash oynasi ochildi.')">Sinflarni tanlash</button>
+        </div>
+        <div class="info-box">Barcha sinflar tanlangan (3 ta sinf, 8 ta akkaunt)</div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <button class="btn btn-dark col" onclick="startProcess()">▶ Jarayonni Boshlash</button>
+          <button class="btn btn-danger col" onclick="stopProcess()">■ To'xtatish</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stats">
+          <div>
+            <div class="stat-num" id="stTotal">0</div>
+            <div class="stat-lbl">Jami</div>
+          </div>
+          <div>
+            <div class="stat-num" style="color:#16a34a;" id="stOk">0</div>
+            <div class="stat-lbl">Kirildi</div>
+          </div>
+          <div>
+            <div class="stat-num" style="color:#dc2626;" id="stErr">0</div>
+            <div class="stat-lbl">Xato</div>
+          </div>
+          <div>
+            <div class="stat-num" id="stLeft">0</div>
+            <div class="stat-lbl">Qoldi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="subtitle" style="font-weight:700; margin-bottom:8px;">▤ TIZIM HISOBOTI</div>
+        <div class="log-box" id="logBox">Tizim tayyor. Jarayonni boshlash tugmasini bosing...</div>
+      </div>
+    </div>
+
+    <!-- AKKAUNTLAR BAZASI -->
+    <div id="viewBase" class="hidden">
+      <div class="card">
+        <div class="row" style="margin-bottom: 10px;">
+          <button class="btn btn-dark col" onclick="addLog('Yangi akkaunt qo‘shish tanlandi.')">+ Akkaunt Qo'shish</button>
+          <button class="btn col" onclick="addLog('Akkauntlar ro‘yxati yangilandi.')">↻ Yangilash</button>
+        </div>
+        <input class="input" type="text" placeholder="Sinf, ism yoki login bo'yicha qidirish..." oninput="addLog('Qidiruv: ' + this.value)" />
+        <strong>Sinflar bo'limi</strong>
+        <div class="subtitle">Sinf bo'yicha saralash va amallarni bajarish</div>
+        <div class="chips">
+          <button class="chip active" onclick="setFilter(this, 'Barchasi (8)')">Barchasi (8)</button>
+          <button class="chip" onclick="setFilter(this, '11-b (3)')">11-b (3)</button>
+          <button class="chip" onclick="setFilter(this, '11b (4)')">11b (4)</button>
+          <button class="chip" onclick="setFilter(this, 'Sinf ko‘rsatilmagan')">Sinf ko'rsatilmagan</button>
+        </div>
+        <button class="btn btn-dark" style="width:100%; margin-top:10px;" onclick="addLog('Excel fayl tayyorlanmoqda...')">Barcha sinflarni Excelga yuklash</button>
+      </div>
+
+      <div class="acc-card">
+        <div class="acc-top">
+          <div><span class="badge" style="background:#f3f4f6;color:#374151;">Sinf yo'q</span> <strong>Zevar</strong></div>
+          <span class="badge">KIRILDI</span>
+        </div>
+        <div class="cred-row">
+          <div class="cred-box"><div class="subtitle">LOGIN</div><strong>zevar.maxmudova</strong></div>
+          <div class="cred-box"><div class="subtitle">PAROL</div><strong>Maktab27</strong></div>
+        </div>
+        <div class="status-ok">Kirildi (21:49)</div>
+        <div class="row">
+          <button class="btn col" onclick="addLog('Zevar akkaunti uchun kirish bajarildi.')">↻ Kirish</button>
+          <button class="btn col" onclick="addLog('Zevar ma’lumotlari tahrirlanmoqda.')">✎ Tahrirlash</button>
+          <button class="btn btn-danger col" onclick="addLog('O‘chirish tanlandi.')">🗑 O'chirish</button>
+        </div>
+      </div>
+
+      <div class="acc-card">
+        <div class="acc-top">
+          <div><span class="badge" style="background:#eef4ff;color:#1d4ed8;">11-b</span> <strong>gulmira_mallayeva</strong></div>
+          <span class="badge">KIRILDI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentSpeed = '2x';
+    let timer = null;
+
+    function switchTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabBase').classList.toggle('active', !isLogin);
+      document.getElementById('viewLogin').classList.toggle('hidden', !isLogin);
+      document.getElementById('viewBase').classList.toggle('hidden', isLogin);
+    }
+
+    function setSpeed(el, speed) {
+      document.querySelectorAll('#speedChips .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      currentSpeed = speed;
+      addLog('Tezlik tanlandi: ' + speed);
+    }
+
+    function setFilter(el, name) {
+      el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      addLog('Filtr: ' + name);
+    }
+
+    function addLog(msg) {
+      const box = document.getElementById('logBox');
+      if (!box) return;
+      const time = new Date().toTimeString().slice(0, 8);
+      if (box.textContent.startsWith('Tizim tayyor')) box.textContent = '';
+      box.textContent = `[${time}] ${msg}\n` + box.textContent;
+    }
+
+    function startProcess() {
+      stopProcess();
+      let total = 8, ok = 0, err = 0;
+      document.getElementById('stTotal').textContent = total;
+      document.getElementById('stOk').textContent = 0;
+      document.getElementById('stErr').textContent = 0;
+      document.getElementById('stLeft').textContent = total;
+      addLog(`Jarayon boshlandi (tezlik: ${currentSpeed})...`);
+
+      timer = setInterval(() => {
+        if (ok + err >= total) {
+          stopProcess();
+          addLog('Jarayon yakunlandi.');
+          return;
+        }
+        ok += 1;
+        document.getElementById('stOk').textContent = ok;
+        document.getElementById('stLeft').textContent = total - (ok + err);
+        addLog(`Akkaunt #${ok} muvaffaqiyatli kirdi.`);
+      }, 700);
+    }
+
+    function stopProcess() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        addLog('Jarayon to‘xtatildi.');
+      }
+    }
+  </script>
+</body>
+</html>
 
